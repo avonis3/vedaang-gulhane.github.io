@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Vedaang Gulhane | Product Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@800&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -63,6 +63,14 @@
       font-weight: 500; transition: color 0.2s; letter-spacing: 0.02em;
     }
     .nav-links a:hover { color: var(--text); }
+
+    .nav-blog-m {
+      display: none; align-items: center; gap: 0.35rem;
+      color: #16412F; background: #EDB72F; text-decoration: none;
+      font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.85rem; border-radius: 100px;
+    }
+    .btn-blog { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-blog:hover { border-color: #EDB72F; color: #EDB72F; background: rgba(237,183,47,0.08); }
 
     /* HERO */
     #hero {
@@ -441,6 +449,34 @@
     }
     .bestseller-badge:hover { background: rgba(249,115,22,0.25); }
 
+
+    /* BLOG */
+    #blog { background: var(--bg); }
+    .blog-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .blog-head .section-sub { margin-bottom: 0; }
+    .blog-head .section-sub a { color: var(--accent2); text-decoration: none; font-weight: 600; }
+    .blog-head .section-sub a:hover { text-decoration: underline; }
+    .blog-all { color: var(--muted); font-size: 0.9rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .blog-all:hover { color: var(--text); border-color: var(--accent2); }
+    .blog-card {
+      display: grid; grid-template-columns: 320px minmax(0,1fr); text-decoration: none; color: var(--text);
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .blog-card:hover { border-color: rgba(237,183,47,0.55); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .blog-art {
+      background: #EDB72F; color: #16412F; padding: 1.5rem 1.6rem;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 230px;
+    }
+    .blog-art .country { font-weight: 700; font-size: 0.85rem; }
+    .blog-art .city { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: 4.6rem; line-height: 0.9; letter-spacing: -0.05em; }
+    .blog-body { padding: 1.8rem 2rem; display: flex; flex-direction: column; }
+    .blog-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+    .blog-body p { color: var(--muted); margin-top: 0.6rem; font-size: 0.95rem; max-width: 52ch; }
+    .blog-meta { margin-top: auto; padding-top: 1.3rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .blog-meta span { font-size: 0.75rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 100px; padding: 0.25rem 0.7rem; }
+    .blog-meta .hook { color: #EDB72F; border-color: rgba(237,183,47,0.35); }
+
     /* CONTACT */
     #contact { background: var(--bg2); border-top: 1px solid var(--border); }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
@@ -477,6 +513,8 @@
     /* RESPONSIVE */
     @media (max-width: 768px) {
       nav .nav-links { display: none; }
+      .nav-blog-m { display: inline-flex; }
+      .hero-actions a { flex: 1 1 200px; text-align: center; justify-content: center; }
       .hero-content { grid-template-columns: 1fr; text-align: center; }
       .hero-photo-wrap { order: -1; display: flex; justify-content: center; }
       .hero-photo-ring { width: 200px; height: 200px; }
@@ -491,6 +529,10 @@
       .timeline-right { padding-left: 0; }
       .book-card { flex-direction: column; text-align: center; }
       .book-card::before { display: none; }
+      .blog-card { grid-template-columns: 1fr; }
+      .blog-art { min-height: 150px; }
+      .blog-art .city { font-size: 3.4rem; }
+      .blog-body { padding: 1.4rem 1.4rem 1.5rem; }
     }
   </style>
 </head>
@@ -504,8 +546,10 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#charters">Charters</a></li>
 
+    <li><a href="#blog">Blog</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <a href="/blog/" class="nav-blog-m"><span aria-hidden="true">✈️</span>Travel blog</a>
 </nav>
 
 <!-- HERO -->
@@ -529,6 +573,7 @@
       </div>
       <div class="hero-actions">
         <a href="#experience" class="btn-primary">See My Work</a>
+        <a href="/blog/" class="btn-secondary btn-blog"><span aria-hidden="true">✈️</span>Read my travel blog</a>
       </div>
     </div>
     <div class="hero-photo-wrap">
@@ -891,6 +936,36 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="blog-head fade-in">
+      <div>
+        <div class="section-label">Blog</div>
+        <h2 class="section-title">Travel notes</h2>
+        <p class="section-sub">I travel a lot and post the reels on Instagram as <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">@avo.explore</a>. Here I write the full guides: exact places, what they cost, and what to skip.</p>
+      </div>
+      <a class="blog-all" href="/blog/">All posts</a>
+    </div>
+    <a class="blog-card fade-in" href="/blog/hanoi/">
+      <div class="blog-art" aria-hidden="true">
+        <span class="country">Vietnam</span>
+        <span class="city" lang="vi">Hà Nội</span>
+      </div>
+      <div class="blog-body">
+        <h3>Hanoi guide: exact places and prices</h3>
+        <p>14 things to do, what each one costs, what to skip, and three day trips. Everything paid on the list adds up to about $41.50.</p>
+        <div class="blog-meta">
+          <span class="hook">14 places</span>
+          <span>December 2026</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </a>
   </div>
 </section>
 
