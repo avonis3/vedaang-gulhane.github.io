@@ -26,7 +26,7 @@
   function fit() { if (giant) fitGiant(); cities.forEach(fitCity); }
   var was = 0; function refit() { if (small.matches && innerWidth === was) return; was = innerWidth; fit(); }
   refit(); addEventListener('resize', refit);
-  if (document.fonts) document.fonts.load('900 100px Anybody', 'Hà Nội').then(fit);
+  if (document.fonts) document.fonts.load('900 100px Anybody', 'Hà Nội Hồ Chí Minh').then(fit);
 
   /* ---------- Nav: by the thumb on phones, out of the way while reading ---------- */
   var nav = $('nav'), last = scrollY;
@@ -93,11 +93,15 @@
   addEventListener('hashchange', reveal); reveal();
   all('.bill-list a').forEach(function (a) { a.addEventListener('click', function () { if (location.hash === a.hash) reveal(); }); });
 
+  /* ---------- The skyline lights up when you reach it ---------- */
+  var worth = $('worth');
+  if (worth) { var dusk = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { dusk.disconnect(); worth.classList.add('lit'); } }, { threshold: .45 }); dusk.observe(worth); }
+
   /* ---------- Share ---------- */
   var said = $('said');
   function say(t) { said.textContent = t; said.classList.add('show'); setTimeout(function () { said.classList.remove('show'); }, 2200); }
   $('share').addEventListener('click', function () {
-    if (navigator.share) { navigator.share({ title: 'Hanoi guide: exact places and prices', url: location.href }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: document.title.split(' | ')[0], url: location.href }).catch(function () {}); return; }
     var no = function () { say('Copy the link from the address bar'); };
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { say('Link copied'); }, no); else no();
   });
