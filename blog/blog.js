@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var small = matchMedia('(max-width: 900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var root = document.documentElement, wide = root.classList.contains('wide') && !small.matches; // a phone or tablet showing the desktop design
   var $ = function (id) { return document.getElementById(id); }, all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
 
   /* ---------- A guide's giant city name: every line fills the row ---------- */
@@ -11,7 +12,7 @@
     if (!phone) room *= .58; // the intro sits beside the city name
     giant.style.fontSize = '100px';
     var tight = Math.max.apply(0, lines.map(function (l) { return width(l, 54); })) / 100;
-    giant.style.fontSize = Math.min(room / tight, Math.max(560, innerHeight) * (phone ? .25 : .4)) + 'px';
+    giant.style.fontSize = Math.min(room / tight, Math.max(560, wide ? sec.clientHeight : innerHeight) * (phone ? .25 : .4)) + 'px';
     lines.forEach(function (l) { var a = width(l, 75), b = width(l, 125); width(l, Math.max(51, Math.min(150, 75 + (room - a) / (b - a) * 50))); });
   }
 
@@ -42,10 +43,11 @@
   function usd(v, full) { return '$' + (full || v % 1 ? v.toFixed(2) : v); }
 
   /* ---------- The bill adds itself up ---------- */
-  var bill = $('bill'), scene = bill.querySelector('.bill-scene'), rows = [].slice.call($('bill-list').children), sum = $('bill-n'), queued = false;
+  var bill = $('bill'), scene = bill.querySelector('.bill-scene'), rows = [].slice.call($('bill-list').children), sum = $('bill-n'), queued = false, began = 0;
   function tally() {
     queued = false;
-    var r = bill.getBoundingClientRect(), p = calm.matches ? 1 : Math.max(0, Math.min(1, -r.top / ((r.height - innerHeight) * .82)));
+    var r = bill.getBoundingClientRect(), p = calm.matches ? 1 : wide ? (began ? Math.min(1, Math.max(0, performance.now() - began) / 2600) : 0) : Math.max(0, Math.min(1, -r.top / ((r.height - innerHeight) * .82)));
+    if (wide && began && p < 1) queue();
     var x = p * rows.length, u = 0, v = 0;
     rows.forEach(function (li, i) {
       var part = Math.max(0, Math.min(1, x - i)), el = li.querySelector('.price');
@@ -56,6 +58,10 @@
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(tally); } }
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+
+  if (wide) { // on phones the whole bill is on screen at once, so it plays by itself
+    var watch = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { watch.disconnect(); began = performance.now() + 500; queue(); } }, { threshold: .5 }); watch.observe(scene);
+  }
 
   function currency(c) {
     cur = c;

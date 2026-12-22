@@ -2,6 +2,7 @@
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var small = matchMedia('(max-width: 900px)');
+  var root = document.documentElement, wide = root.classList.contains('wide'); // wide: a phone or tablet showing the desktop design
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- The name: letters share one line, and widen near the cursor ---------- */
@@ -17,7 +18,7 @@
     name.style.fontSize = '100px';
     // as tall as the screen allows, then solve for the width that fills the row
     var tight = Math.max.apply(0, lines.map(function (l) { return lineWidth(l, phone ? 54 : 62); })) / 100;
-    var fs = Math.min(room / tight, hero.clientHeight * (phone ? .165 : .3));
+    var fs = Math.min(room / tight, hero.clientHeight * (phone ? .165 : root.classList.contains('phone') ? .255 : .3));
     name.style.fontSize = fs + 'px';
     lines.forEach(function (l) {
       var a = lineWidth(l, 75), b = lineWidth(l, 125);
@@ -32,9 +33,11 @@
   }
   var ptr = null;
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  var moved = 0, odd = false; addEventListener('scroll', function () { moved = performance.now(); }, { passive: true });
   function stretch(ms) {
     requestAnimationFrame(stretch);
-    if (calm.matches || small.matches || scrollY > innerHeight) return; // re-setting type every frame is too much for a phone
+    if (calm.matches || small.matches || scrollY > hero.offsetHeight) return;
+    if (wide && ((odd = !odd) || ms - moved < 250)) return; // lighter on phones: every other frame, never while scrolling // re-setting type every frame is too much for a phone
     lines.forEach(function (l, li) {
       var n = l.spans.length, room = innerWidth, g = [], sum = 0;
       for (var i = 0; i < n; i++) {
@@ -135,7 +138,7 @@
   function desk() {
     home(); queue();
     if (small.matches || asked) return; asked = true;
-    ['portrait.js', 'swarm.js'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = function () { document.documentElement.classList.add('no-gl'); }; document.body.appendChild(s); });
+    ['portrait.js', 'swarm.js?v=10'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = function () { document.documentElement.classList.add('no-gl'); }; document.body.appendChild(s); });
   }
   desk(); small.addEventListener('change', desk);
 
@@ -144,8 +147,8 @@
   function climb() {
     requestAnimationFrame(climb);
     if (small.matches) return;
-    var top = zero.getBoundingClientRect().top; if (top > innerHeight * 1.5 || top < -innerHeight * 1.5) return;
-    var want = calm.matches ? 3e6 : 3e6 * Math.max(0, Math.min(1, (innerHeight * .7 - top) / (innerHeight * .52)));
+    var top = zero.getBoundingClientRect().top, H = root.clientHeight; if (top > H * 1.5 || top < -H * 1.5) return;
+    var want = calm.matches ? 3e6 : 3e6 * Math.max(0, Math.min(1, (H * (wide ? .85 : .7) - top) / (H * (wide ? .4 : .52))));
     var next = shownN < 0 || calm.matches ? want : shownN + (want - shownN) * .09;
     if (Math.abs(want - next) < 900) next = want;
     if (next !== shownN) { shownN = next; zeroN.textContent = us.format(Math.round(next / 100) * 100); }

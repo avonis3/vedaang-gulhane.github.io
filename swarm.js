@@ -1,4 +1,4 @@
-/* Desktop only (app.js loads this file on wide screens).
+/* app.js loads this file wherever the desktop design shows.
    The swarm: 30,000 dots drawn in one WebGL call.
    Every section has a .stage element. The dots take that stage's shape and
    sit exactly on its box, and fly to the next one as it scrolls into view. */
@@ -93,7 +93,7 @@
     'attribute vec4 a, b; attribute vec4 seed;',
     'uniform vec4 stA, stB;',            // centre x, y, half w, half h in CSS px
     'uniform vec4 kd;',                  // kind A, kind B, size unit A, size unit B
-    'uniform vec2 res; uniform float mixv, time, dpr, pull, halo; uniform vec2 mouse; uniform float pulse[6];',
+    'uniform vec2 res; uniform float mixv, time, dpr, pull, halo, swing; uniform vec2 mouse; uniform float pulse[6];',
     'varying float vPill, vLane, vPs;',
     'vec2 track(float s, vec2 h, float r) {',   // walk around a rounded rectangle
     '  float sx = 2.*(h.x-r), sy = 2.*(h.y-r), q = 1.5707963*r; float d = fract(s)*(2.*(sx+sy)+4.*q);',
@@ -125,7 +125,7 @@
     '  float m = smoothstep(0., 1., clamp((mixv - seed.x*.42)/.58, 0., 1.));',
     '  vec3 A = place(a, kd.x, stA, kd.z), B = place(b, kd.y, stB, kd.w);',
     '  vec3 p = mix(A, B, m); float arc = sin(3.14159*m);',
-    '  p.xy += (seed.yz-.5)*arc*res.y*.5 + vec2(sin(seed.w*6.28+time*.6), cos(seed.w*6.28+time*.5))*arc*40.;',
+    '  p.xy += (seed.yz-.5)*arc*swing + vec2(sin(seed.w*6.28+time*.6), cos(seed.w*6.28+time*.5))*arc*40.;',
     '  p.z = max(p.z, arc*(1.2+seed.w*1.6)*step(.45,seed.y));',
     '  if (halo > 0.) { float w = kd.y > 9. ? pow(m,6.) : 0.; w = max(w, kd.x > 9. ? pow(1.-m,6.) : 0.); bool on = kd.y > 9. ? b.z > 0. : a.z > 0.; p.z = (on && w > .02) ? halo*w : 0.; }',
     '  vec2 d = p.xy - mouse; float L = length(d); float f = max(0., 1.-L/130.);',
@@ -137,7 +137,7 @@
     '}'].join('\n');
   var FS = [
     'precision highp float;',
-    'uniform vec3 inkT, inkB; uniform vec2 dark; uniform float edge, buf; varying float vPill, vLane, vPs;',
+    'uniform vec3 inkT, inkB; uniform vec2 dark; uniform float edge, buf, vis; varying float vPill, vLane, vPs;',
     'void main() {',
     '  vec2 q = (gl_PointCoord-.5)*(vPs+1.); float r = vPs*.5;',
     '  float hh = mix(r, r*.42, smoothstep(.5,1.,vPill));',   // dot becomes a message-shaped pill
@@ -145,7 +145,7 @@
     '  float al = clamp(.5-s, 0., 1.) * min(1., vPs/1.2); if (al < .01) discard;',
     '  bool below = (buf-gl_FragCoord.y) > edge; vec3 c = below ? inkB : inkT; float dk = below ? dark.y : dark.x;',
     '  float hue = mod(floor(vLane+.5), 3.); vec3 lc = hue < .5 ? vec3(1.,.718,.835) : hue < 1.5 ? vec3(1.) : vec3(.93,.24,.31);',
-    '  c = mix(c, lc, vPill*dk); gl_FragColor = vec4(c*al, al);',
+    '  c = mix(c, lc, vPill*dk); gl_FragColor = vec4(c*al, al)*vis;',
     '}'].join('\n');
   function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
   var pr = gl.createProgram();
@@ -154,7 +154,7 @@
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
   } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); return; }
   gl.useProgram(pr);
-  var U = {}; ['stA', 'stB', 'kd', 'res', 'mixv', 'time', 'dpr', 'pull', 'halo', 'mouse', 'pulse', 'inkT', 'inkB', 'dark', 'edge', 'buf'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+  var U = {}; ['stA', 'stB', 'kd', 'res', 'mixv', 'time', 'dpr', 'pull', 'halo', 'mouse', 'pulse', 'inkT', 'inkB', 'dark', 'edge', 'buf', 'swing', 'vis'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
   var locA = gl.getAttribLocation(pr, 'a'), locB = gl.getAttribLocation(pr, 'b'), locS = gl.getAttribLocation(pr, 'seed');
   [locA, locB, locS].forEach(function (l) { gl.enableVertexAttribArray(l); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -171,7 +171,15 @@
   var secs = [].slice.call(document.querySelectorAll('.sec')).map(function (el) { return { el: el, ink: INK[el.dataset.ink], dark: el.hasAttribute('data-lanes') ? 1 : 0, ground: rgb(getComputedStyle(el).getPropertyValue('--ground')) }; });
   var stages = [].slice.call(document.querySelectorAll('.stage')).map(function (el) { return { el: el, form: el.dataset.form, sec: el.closest('.sec') }; });
   var W = 0, H = 0, D = 1, dirty = true;
+  var root = document.documentElement, wide = root.classList.contains('wide'), sawW = 0, sawH = 0;
   function size() {
+    if (wide) { // the canvas sits in the page, a bit taller than the screen, and moves only when you near its edge
+      var cw = root.clientWidth, ch = root.clientHeight;
+      if (cw === sawW && Math.abs(ch - sawH) < sawH * .2) return; // just the address bar
+      sawW = cw; sawH = ch; W = cw; H = Math.min(Math.round(ch * 1.35), root.scrollHeight);
+      D = Math.min(1.3, 4096 / H); canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      canvas.width = Math.round(W * D); canvas.height = Math.round(H * D); gl.viewport(0, 0, canvas.width, canvas.height); dirty = true; return;
+    }
     W = canvas.clientWidth; H = canvas.clientHeight; D = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * D); canvas.height = Math.round(H * D); gl.viewport(0, 0, canvas.width, canvas.height); dirty = true;
   }
@@ -240,6 +248,7 @@
     gl.uniform4f(U.kd, SA.kind, SB.kind, unit(SA, sa), unit(SB, sb));
     gl.uniform2f(U.res, W, H); gl.uniform1f(U.mixv, t); gl.uniform1f(U.time, clock); gl.uniform1f(U.dpr, D);
     gl.uniform2f(U.mouse, mouse.x, mouse.y); gl.uniform1f(U.pull, mouse.pull); gl.uniform1fv(U.pulse, pulses);
+    gl.uniform1f(U.swing, H * .5); gl.uniform1f(U.vis, 1);
     gl.uniform1f(U.edge, edge * D); gl.uniform1f(U.buf, canvas.height); gl.uniform2f(U.dark, top.dark, bot.dark);
     if (from === 'portrait' || to === 'portrait') {
       gl.uniform1f(U.halo, (to === 'portrait' ? sb : sa)[2] * 2 * .0125);
@@ -250,9 +259,61 @@
     gl.uniform3fv(U.inkT, top.ink); gl.uniform3fv(U.inkB, bot.ink);
     gl.drawArrays(gl.POINTS, 0, N);
   }
+
+  /* ---------- Phones and tablets: zoomed out, several sections are on screen at once,
+     so every stage gathers its own dots the first time it comes into view ---------- */
+  var at = 0, SOME = { lanes: 1500, loop: 6500 }; // the other dots in these shapes have no size
+  function tall(ms) {
+    requestAnimationFrame(tall);
+    if (small.matches) return;
+    var now = ms / 1000, gap = last ? now - last : 0; last = now;
+    if (!calm.matches) clock += Math.min(.05, gap);
+    var vv = window.visualViewport, seenTop = vv ? vv.pageTop : scrollY, seenH = vv ? vv.height : innerHeight, end = root.scrollHeight - H;
+    if ((seenTop < at + 80 && at > 0) || (seenTop + seenH > at + H - 80 && at < end)) {
+      var to = Math.round(Math.max(0, Math.min(end, seenTop + seenH / 2 - H / 2)));
+      if (to !== at) { at = to; canvas.style.transform = 'translateY(' + at + 'px)'; dirty = true; }
+    }
+    var o = canvas.getBoundingClientRect(), draw = [], busy = dirty;
+    stages.forEach(function (s) {
+      if (s.form === 'none') return;
+      var b = box(s.el); b[0] -= o.left; b[1] -= o.top;
+      if (b[1] + b[3] < 0 || b[1] - b[3] > H) return;
+      var mid = b[1] + at;
+      if (!s.born && mid > seenTop - b[3] && mid - b[3] * .5 < seenTop + seenH * .96) s.born = now;
+      var x = calm.matches ? 1 : s.born ? clamp((now - s.born - .15) / 2) : 0;
+      if (s.form === 'portrait') {
+        if (s.born && gap > .25 && x < 1) { s.born = -9; x = 1; } // too slow to animate: go straight to the photo
+        var see = clamp((x - .8) / .2);
+        if (see !== shown) { photo.style.opacity = shown = see; busy = true; }
+        if (see === 1) return;
+        draw.push({ s: s, b: b, t: 1 - Math.pow(1 - x, 2.2), vis: Math.min(1, (1 - see) * 2) }); busy = true; return;
+      }
+      if (!x) return;
+      if (x < 1 || (SHAPES[s.form].kind && !calm.matches)) busy = true;
+      draw.push({ s: s, b: b, t: x, vis: 1 });
+    });
+    if (!busy) return;
+    dirty = false;
+    gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
+    pulses.fill(-1);
+    draw.forEach(function (d) {
+      var S = SHAPES[d.s.form], sec = secs.filter(function (q) { return q.el === d.s.sec; })[0], r = d.s.sec.getBoundingClientRect(), n = SOME[d.s.form] || N;
+      gl.scissor(0, Math.round((H - (r.bottom - o.top)) * D), canvas.width, Math.round(r.height * D)); // dots stay on their own ground
+      bind(locA, 'scatter'); bind(locB, d.s.form);
+      gl.uniform4fv(U.stA, d.b); gl.uniform4fv(U.stB, d.b);
+      gl.uniform4f(U.kd, 0, S.kind, unit(SHAPES.scatter, d.b), unit(S, d.b));
+      gl.uniform2f(U.res, W, H); gl.uniform1f(U.mixv, d.t); gl.uniform1f(U.time, clock); gl.uniform1f(U.dpr, D); gl.uniform1f(U.swing, 420);
+      gl.uniform2f(U.mouse, -999, -999); gl.uniform1f(U.pull, 0); gl.uniform1fv(U.pulse, pulses);
+      gl.uniform1f(U.edge, 1e6); gl.uniform1f(U.buf, canvas.height); gl.uniform2f(U.dark, sec.dark, sec.dark); gl.uniform1f(U.vis, d.vis);
+      if (d.s.form === 'portrait') {
+        gl.uniform1f(U.halo, d.b[2] * 2 * .0125); gl.uniform3fv(U.inkT, sec.ground); gl.uniform3fv(U.inkB, sec.ground); gl.drawArrays(gl.POINTS, 0, n);
+      }
+      gl.uniform1f(U.halo, 0); gl.uniform3fv(U.inkT, sec.ink); gl.uniform3fv(U.inkB, sec.ink); gl.drawArrays(gl.POINTS, 0, n);
+    });
+  }
   // the speech bubble is cut from the display font, so wait for it before building anything lazily
   document.documentElement.classList.add('gl');
-  var go = function () { dirty = true; requestAnimationFrame(frame); };
+  var go = function () { dirty = true; requestAnimationFrame(wide ? tall : frame); };
   if (document.fonts && document.fonts.load) Promise.race([document.fonts.load('900 100px Anybody', 'hi'), new Promise(function (r) { setTimeout(r, 1500); })]).then(go, go); else go();
   canvas.addEventListener('webglcontextlost', function () { document.documentElement.classList.add('no-gl'); });
 })();

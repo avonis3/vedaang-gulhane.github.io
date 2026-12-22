@@ -38,14 +38,14 @@
 
 /* the bill adds itself up as you scroll */
 .bill { --ground: var(--ink); color: var(--white); min-height: 0; padding: 0 0 var(--r); }
-.js .bill { height: 300svh; }
-.bill-scene { position: relative; z-index: 2; height: 100svh; min-height: 520px; padding: 34px var(--gut) 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.js .bill { height: calc(300 * var(--vh)); }
+.bill-scene { position: relative; z-index: 2; height: calc(100 * var(--vh)); min-height: 520px; padding: 34px var(--gut) 22px; display: flex; flex-direction: column; justify-content: space-between; }
 .js .bill-scene { position: sticky; top: 0; }
 .bill h2 { font-size: clamp(1.1rem, 5.9vw, 2.4rem); font-stretch: 88%; color: var(--pink); }
-.bill-n { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(30vw, 21svh); line-height: .84; letter-spacing: -.02em; margin: 14px 0 0 -.02em; color: var(--pink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bill-n.long { font-size: min(18.4vw, 21svh); }
+.bill-n { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(30vw, calc(21 * var(--vh))); line-height: .84; letter-spacing: -.02em; margin: 14px 0 0 -.02em; color: var(--pink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bill-n.long { font-size: min(18.4vw, calc(21 * var(--vh))); }
 .bill-list { list-style: none; }
-.bill-list li { display: flex; align-items: center; justify-content: space-between; min-height: min(46px, 6.9svh); border-bottom: 1px solid rgba(255, 183, 213, .28); font-size: 1.125rem; font-weight: 600; transition: opacity .3s, transform .45s cubic-bezier(.2, 1.1, .3, 1); }
+.bill-list li { display: flex; align-items: center; justify-content: space-between; min-height: min(46px, calc(6.9 * var(--vh))); border-bottom: 1px solid rgba(255, 183, 213, .28); font-size: 1.125rem; font-weight: 600; transition: opacity .3s, transform .45s cubic-bezier(.2, 1.1, .3, 1); }
 .js .bill-list li:not(.on) { opacity: 0; transform: translateY(26px); }
 .bill-list a { text-decoration: none; flex: 1; padding: 6px 0; }
 .bill-list .price { font-variant-numeric: tabular-nums; }
@@ -88,7 +88,7 @@
 .trips .deck li:nth-child(2) { background: var(--white); }
 .trips .deck b { font-size: min(21vw, 118px); }
 
-.bye { --ground: var(--ink); --box: min(100vw, 62svh); color: var(--white); min-height: 0; overflow: clip; padding: calc(var(--box) * .66) var(--gut) 116px; }
+.bye { --ground: var(--ink); --box: min(100vw, calc(62 * var(--vh))); color: var(--white); min-height: 0; overflow: clip; padding: calc(var(--box) * .66) var(--gut) 116px; }
 .bye::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--box) * .66); bottom: 0; background: var(--ink); }
 .bye::before { background: var(--red); }
 .bye .peek { z-index: 0; top: calc(var(--box) * -.03); }
@@ -113,8 +113,8 @@
   .deck li { width: auto; min-height: 400px; }
   .deck b, .trips .deck b { font-size: min(7.4vw, 124px); }
   .trips .deck li { padding: 28px 26px; }
-  .city { height: 100svh; min-height: 640px; }
-  .city .giant { line-height: 1; margin-top: -2vh; }
+  .city { height: calc(100 * var(--vh)); min-height: 640px; }
+  .city .giant { line-height: 1; margin-top: calc(-2 * var(--vh)); }
   .city-say { position: absolute; right: var(--gut); bottom: 90px; width: min(30rem, 36vw); }
   .bill-scene { flex-direction: row; align-items: center; gap: 6vw; }
   .bill-scene > div:first-child { flex: 7; } .bill-scene > div:last-child { flex: 5; }
@@ -125,7 +125,7 @@
   .spot summary { grid-template-columns: 4rem minmax(0, 1fr) auto; padding: 22px 0; }
   .spot h3 { font-size: 1.9rem; } .spot-p { font-size: 2.4rem; }
   .spot-in { padding-left: calc(4rem + 8px); }
-  .bye { --box: min(46vw, 640px); min-height: 72svh; padding: 100px var(--gut) 100px; display: grid; align-items: center; }
+  .bye { --box: min(46vw, 640px); min-height: calc(72 * var(--vh)); padding: 100px var(--gut) 100px; display: grid; align-items: center; }
   .bye::before { background: var(--ink); } .bye::after { display: none; }
   .bye .peek { left: auto; right: 5vw; transform: none; top: auto; bottom: 0; }
   .bye-in { max-width: 44vw; } .bye .btn { flex: none; }
@@ -163,7 +163,7 @@
   .notes-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: end; margin-top: 0; }
   .notes-head h1 { font-size: 8.6vw; font-stretch: 84%; white-space: nowrap; }
   .notes-head p { margin: 0 0 .5em; padding-left: 34px; font-size: 1.25rem; }
-  .posts-sec { padding: 40px var(--gut) 90px; min-height: 78svh; }
+  .posts-sec { padding: 40px var(--gut) 90px; min-height: calc(78 * var(--vh)); }
   .posts { gap: 18px; }
   .post { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-radius: 30px; }
   .post-art { min-height: clamp(300px, 25vw, 400px); padding: 26px 32px 22px; --size: min(30cqi, 230px); }
@@ -174,3 +174,19 @@
   .post-body .post-when { margin-bottom: 22px; }
 }
 @media (hover: hover) { .post:hover .btn { background: var(--red); border-color: var(--red); } }
+
+/* Phones and tablets show the desktop design (see ../style.css). The bill has room to add up without pinning. */
+@media (min-width: 901px) {
+  .js.wide .bill { height: auto; }
+  .js.wide .bill-scene { position: relative; top: auto; }
+  .wide .trip main { min-height: 100svh; display: flex; flex-direction: column; }
+  .wide .posts-sec { flex: 1; }
+  .phone .city { height: 800px; }
+  .phone .city .giant { margin-top: 0; }
+  .phone .city-sub { font-size: 42px; margin-bottom: 20px; }
+  .phone .bar { gap: 14px; padding-block: 14px; }
+  .phone .bar button { min-height: 72px; padding: 0 20px; border-radius: 18px; }
+  .phone .cur { border-radius: 18px; } .phone .cur button { min-width: 72px; padding: 0; }
+  .phone .spot { scroll-margin-top: 104px; }
+  .phone .spot summary { padding: 28px 0; }
+}

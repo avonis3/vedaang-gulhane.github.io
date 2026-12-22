@@ -13,6 +13,7 @@
   --display: 'Anybody', 'Arial Black', sans-serif;
   --text: 'Instrument Sans', system-ui, sans-serif;
   --nav-h: 76px;
+  --vh: 1svh;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,7 +38,7 @@ img { display: block; max-width: 100%; height: auto; }
 .skip:focus { top: 12px; }
 
 #swarm { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-.sec { position: relative; min-height: 100svh; padding: calc(var(--nav-h) + 3vh) var(--gut) 8vh; }
+.sec { position: relative; min-height: calc(100 * var(--vh)); padding: calc(var(--nav-h) + calc(3 * var(--vh))) var(--gut) calc(8 * var(--vh)); }
 .sec::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--ground); }
 .over { position: relative; z-index: 2; }
 .stage { pointer-events: none; }
@@ -75,17 +76,17 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* 1. Hero */
-.hero { --ground: var(--pink); height: 100svh; min-height: 620px; overflow: clip; }
+.hero { --ground: var(--pink); height: calc(100 * var(--vh)); min-height: 620px; overflow: clip; }
 .name {
   position: relative; z-index: 0; color: var(--red);
   font-family: var(--display); font-weight: 900; font-stretch: 100%;
-  font-size: 17vw; line-height: .83; letter-spacing: -.03em; margin: 1.5vh 0 0 -.03em;
+  font-size: 17vw; line-height: .83; letter-spacing: -.03em; margin: calc(1.5 * var(--vh)) 0 0 -.03em;
   white-space: nowrap; user-select: none;
 }
 .name .line { display: block; }
 .name .line span { display: inline-block; }
-.hero-stage { position: absolute; bottom: 2px; right: clamp(-60px, 5vw, 120px); height: min(88svh, 66vw); aspect-ratio: 1; }
-.hero-copy { position: absolute; left: var(--gut); bottom: max(5vh, 28px); width: min(29rem, 36vw); }
+.hero-stage { position: absolute; bottom: 2px; right: clamp(-60px, 5vw, 120px); height: min(calc(88 * var(--vh)), 66vw); aspect-ratio: 1; }
+.hero-copy { position: absolute; left: var(--gut); bottom: max(calc(5 * var(--vh)), 28px); width: min(29rem, 36vw); }
 .hero-copy p { font-family: var(--display); font-weight: 560; font-stretch: 94%; font-size: clamp(1.3rem, 1.75vw, 1.75rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 24px; text-wrap: pretty; }
 .hero-copy b { display: block; font-weight: 850; font-stretch: 108%; margin-bottom: 8px; }
 .hero-stage { z-index: 2; }
@@ -94,7 +95,7 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 .me { width: 100%; height: auto; }
 
 /* 2. Engine */
-.engine { --ground: var(--ink); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; gap: 4vh; }
+.engine { --ground: var(--ink); color: var(--white); display: flex; flex-direction: column; justify-content: space-between; gap: calc(4 * var(--vh)); }
 .engine-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(32px, 7vw, 120px); align-items: end; }
 .engine-top h2 { color: var(--pink); }
 .engine-top p { max-width: 34em; }
@@ -105,14 +106,14 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 }
 .lanes { position: relative; }
 .lanes-stage { position: absolute; inset: 0 calc(var(--gut) * -1) 0 0; }
-.lane-list { list-style: none; display: grid; grid-auto-rows: clamp(50px, 8vh, 72px); }
+.lane-list { list-style: none; display: grid; grid-auto-rows: clamp(50px, calc(8 * var(--vh)), 72px); }
 .lane-list li { display: flex; align-items: center; }
 .lane-list li { position: relative; font-weight: 600; font-size: 1.0625rem; }
 .lane-list li::before { content: ""; position: absolute; left: -100vw; width: calc(100vw + 150px); height: 44px; background: var(--ink); z-index: -1; }
 
 /* Pinned chapters */
 .hold { padding: 0; }
-.pin { min-height: 100svh; padding: calc(var(--nav-h) + 2vh) var(--gut) 5vh; display: grid; align-items: center; gap: clamp(28px, 5vw, 90px); }
+.pin { min-height: calc(100 * var(--vh)); padding: calc(var(--nav-h) + calc(2 * var(--vh))) var(--gut) calc(5 * var(--vh)); display: grid; align-items: center; gap: clamp(28px, 5vw, 90px); }
 
 /* 3. 80x */
 .growth { --ground: var(--red); color: var(--white); }
@@ -126,7 +127,7 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 /* 4. Coming back */
 .back { --ground: var(--paper); }
 .back h2 { color: var(--red); }
-.back-head { margin-bottom: 6vh; }
+.back-head { margin-bottom: calc(6 * var(--vh)); }
 .back-head h2 { font-size: clamp(2.6rem, 7vw, 6.6rem); }
 .back-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
 .chat-col { order: -1; position: sticky; top: calc(var(--nav-h) + 10px); }
@@ -143,7 +144,7 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 @media (hover: hover) { .replies button:hover { background: var(--ink); } }
 .chat-note { margin: 0 26px 44px; max-width: 32em; }
 .chat-note p { margin-top: 10px; }
-.ledger > div { padding-bottom: clamp(28px, 5.4vh, 56px); }
+.ledger > div { padding-bottom: clamp(28px, calc(5.4 * var(--vh)), 56px); }
 .ledger dt { font-family: var(--display); font-weight: 900; font-stretch: 84%; font-size: clamp(5rem, 11vw, 10.5rem); line-height: .8; letter-spacing: -.015em; color: var(--red); margin-left: -.03em; }
 .ledger dd { margin-top: 18px; max-width: 30em; }
 .ledger b { display: block; font-size: 1.375rem; line-height: 1.25; margin-bottom: 4px; }
@@ -153,8 +154,8 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 .zero { --ground: var(--pink); }
 .zero { overflow: clip; }
 .zero .pin { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: clamp(28px, 4vw, 70px); }
-.zero-stage { aspect-ratio: 1; width: min(54vw, 104svh); justify-self: end; margin-block: -12svh; } /* runs off the left edge */
-.zero-n { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(11.6vw, 25svh); line-height: .84; letter-spacing: -.02em; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
+.zero-stage { aspect-ratio: 1; width: min(54vw, calc(104 * var(--vh))); justify-self: end; margin-block: calc(-12 * var(--vh)); } /* runs off the left edge */
+.zero-n { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(11.6vw, calc(25 * var(--vh))); line-height: .84; letter-spacing: -.02em; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
 .zero-copy h2 { font-size: clamp(1.7rem, 2.9vw, 2.9rem); margin-top: 16px; }
 .zero-copy h2 { color: var(--red); }
 .zero-copy > p { margin-top: 20px; max-width: 33em; }
@@ -163,16 +164,16 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 .quad dd { margin-top: 6px; font-size: 1rem; line-height: 1.45; }
 
 /* 6. Off the clock */
-.off { --ground: var(--paper); padding-bottom: 14vh; }
-.off-stage { position: absolute; inset: 0 0 auto; height: 70svh; }
+.off { --ground: var(--paper); padding-bottom: calc(14 * var(--vh)); }
+.off-stage { position: absolute; inset: 0 0 auto; height: calc(70 * var(--vh)); }
 .off h2 { max-width: 12em; color: var(--red); }
-.wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 30px clamp(16px, 2vw, 32px); margin: 7vh 0 9vh; align-items: start; }
+.wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 30px clamp(16px, 2vw, 32px); margin: calc(7 * var(--vh)) 0 calc(9 * var(--vh)); align-items: start; }
 .wall img { width: 100%; }
 .wall figcaption { margin-top: 10px; font-size: 1rem; line-height: 1.4; }
 .w-a { grid-column: 1 / 9; }
-.w-b { grid-column: 9 / 13; margin-top: 12vh; }
+.w-b { grid-column: 9 / 13; margin-top: calc(12 * var(--vh)); }
 .w-b img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 82%; }
-.w-c { grid-column: 2 / 8; margin-top: -8vh; }
+.w-c { grid-column: 2 / 8; margin-top: calc(-8 * var(--vh)); }
 .w-d { grid-column: 8 / 13; }
 
 /* book, travel, before, awards, tools */
@@ -198,8 +199,8 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 @media (hover: hover) { .t-book .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); } }
 
 /* 7. Contact */
-.hi { --ground: var(--ink); color: var(--white); display: grid; align-content: space-between; justify-items: start; gap: 30px; padding-bottom: max(6vh, 32px); }
-.hi-stage { width: min(100%, 78svh, 760px); aspect-ratio: 4 / 3; justify-self: end; }
+.hi { --ground: var(--ink); color: var(--white); display: grid; align-content: space-between; justify-items: start; gap: 30px; padding-bottom: max(calc(6 * var(--vh)), 32px); }
+.hi-stage { width: min(100%, calc(78 * var(--vh)), 760px); aspect-ratio: 4 / 3; justify-self: end; }
 .hi h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); color: var(--pink); }
 .mail { display: block; width: fit-content; font-family: var(--display); font-weight: 850; font-stretch: 80%; font-size: clamp(1.7rem, 6.1vw, 6rem); line-height: 1.1; letter-spacing: -.03em; text-decoration: none; margin: 8px 0 24px -.03em; }
 @media (hover: hover) { .mail:hover { color: var(--pink); } }
@@ -232,7 +233,7 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
   .nav nav a { padding: 12px clamp(8px, 3.4vw, 18px); font-size: .9375rem; line-height: 22px; white-space: nowrap; border-radius: 13px; }
 
   /* ---- 1. Photo ---- */
-  .hero { position: sticky; top: 0; height: 100svh; min-height: 540px; padding: max(18px, env(safe-area-inset-top)) var(--gut) 0; }
+  .hero { position: sticky; top: 0; height: calc(100 * var(--vh)); min-height: 540px; padding: max(18px, env(safe-area-inset-top)) var(--gut) 0; }
   .role { position: relative; text-align: center; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
   .name { margin: 15px 0 0; line-height: .82; letter-spacing: -.015em; text-align: center; }
   .hero-stage { bottom: 0; right: auto; left: 50%; width: var(--box, 140vw); height: auto; max-width: none; transform: translateX(-51%); }
@@ -252,13 +253,13 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 
   /* chapters you scroll through */
   .hold { padding: 0 0 var(--r); }
-  .track { height: 260svh; }
-  .scene { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  .track { height: calc(260 * var(--vh)); }
+  .scene { position: sticky; top: 0; height: calc(100 * var(--vh)); overflow: clip; }
 
   /* ---- 3. 80x: the block really is eighty times the square ---- */
-  .growth { --side: min(100vw, 62svh); padding-bottom: 0; }
+  .growth { --side: min(100vw, calc(62 * var(--vh))); padding-bottom: 0; }
   .growth .pin { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
-  .grow-n { position: absolute; left: var(--gut); right: 0; bottom: calc(var(--side) + 2svh); font-family: var(--display); font-weight: 900; font-stretch: 78%; font-size: min(56vw, 32svh); line-height: .76; letter-spacing: -.03em; margin-left: -.03em; font-variant-numeric: tabular-nums; }
+  .grow-n { position: absolute; left: var(--gut); right: 0; bottom: calc(var(--side) + calc(2 * var(--vh))); font-family: var(--display); font-weight: 900; font-stretch: 78%; font-size: min(56vw, calc(32 * var(--vh))); line-height: .76; letter-spacing: -.03em; margin-left: -.03em; font-variant-numeric: tabular-nums; }
   .grow-block, .grow-start { position: absolute; left: 0; bottom: 0; width: var(--side); height: var(--side); transform-origin: 0 100%; background: var(--pink); }
   .grow-block { transform: scale(.1118); will-change: transform; }
   .grow-start { width: calc(var(--side) * .1118); height: calc(var(--side) * .1118); background: var(--red); opacity: 0; transition: opacity .3s; }
@@ -294,9 +295,9 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
   .also { border: 0; padding: 0; margin-top: 18px; }
 
   /* ---- 5. Zero to 3M ---- */
-  .rise-n { padding: 40px var(--gut) 0; font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(20.4vw, 16svh); line-height: .84; letter-spacing: -.02em; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rise-n { padding: 40px var(--gut) 0; font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(20.4vw, calc(16 * var(--vh))); line-height: .84; letter-spacing: -.02em; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rise-c { padding: 10px var(--gut) 0; font-weight: 600; font-size: 1.1875rem; }
-  .rise-dots { position: absolute; left: 50%; bottom: 3svh; transform: translateX(-50%); width: min(100vw - 24px, 100svh - 205px); aspect-ratio: 1; }
+  .rise-dots { position: absolute; left: 50%; bottom: calc(3 * var(--vh)); transform: translateX(-50%); width: min(100vw - 24px, calc(100 * var(--vh)) - 205px); aspect-ratio: 1; }
   .zero-n { display: none; }
   .zero-copy h2 { font-size: clamp(2.3rem, 11.4vw, 5rem); margin: 0; }
   .zero .pin { display: block; min-height: 0; padding: 26px var(--gut) 64px; }
@@ -308,14 +309,14 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 
   /* ---- 6. Off the clock: prints dropped on a pile ---- */
   .off { padding-bottom: var(--r); }
-  .wall { display: block; margin: 30px 0 0; padding-bottom: 12svh; }
-  .wall figure { position: sticky; background: var(--white); padding: 10px 10px 0; margin: 0 0 9svh; box-shadow: 0 10px 28px rgba(35, 10, 44, .2); }
+  .wall { display: block; margin: 30px 0 0; padding-bottom: calc(12 * var(--vh)); }
+  .wall figure { position: sticky; background: var(--white); padding: 10px 10px 0; margin: 0 0 calc(9 * var(--vh)); box-shadow: 0 10px 28px rgba(35, 10, 44, .2); }
   .wall img { width: 100%; }
   .wall figcaption { margin: 0; padding: 11px 4px 14px; font-weight: 500; line-height: 1.35; }
-  .w-a { top: 9svh; transform: rotate(-2.2deg); }
-  .w-b { top: 16svh; transform: rotate(2.4deg); width: 74%; margin-left: auto !important; }
-  .w-c { top: 30svh; transform: rotate(-1.6deg); }
-  .w-d { top: 44svh; transform: rotate(1.8deg); width: 88%; }
+  .w-a { top: calc(9 * var(--vh)); transform: rotate(-2.2deg); }
+  .w-b { top: calc(16 * var(--vh)); transform: rotate(2.4deg); width: 74%; margin-left: auto !important; }
+  .w-c { top: calc(30 * var(--vh)); transform: rotate(-1.6deg); }
+  .w-d { top: calc(44 * var(--vh)); transform: rotate(1.8deg); width: 88%; }
   .w-b img { aspect-ratio: 4 / 5; object-position: 50% 78%; }
 
   .bio { display: flex; flex-direction: column; gap: 12px; padding-bottom: 44px; }
@@ -334,8 +335,8 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
   .t-kit > div { padding: 0; margin-top: 14px; }
 
   /* ---- 7. Contact ---- */
-  .hi { display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; gap: 34px; }
-  .hi-bubble { position: relative; align-self: flex-start; background: var(--pink); color: var(--ink); border-radius: 44px 44px 44px 0; padding: 4vw 9vw 6.5vw; font-family: var(--display); font-weight: 900; font-stretch: 110%; font-size: min(42vw, 22svh); line-height: .86; letter-spacing: -.04em; }
+  .hi { display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100 * var(--vh)); gap: 34px; }
+  .hi-bubble { position: relative; align-self: flex-start; background: var(--pink); color: var(--ink); border-radius: 44px 44px 44px 0; padding: 4vw 9vw 6.5vw; font-family: var(--display); font-weight: 900; font-stretch: 110%; font-size: min(42vw, calc(22 * var(--vh))); line-height: .86; letter-spacing: -.04em; }
   .hi-copy { width: 100%; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   .hi h2 { font-size: clamp(1.8rem, 8vw, 3.4rem); }
   .quick { display: flex !important; flex-direction: column; align-items: flex-end; gap: 9px; margin: 20px 0 28px; }
@@ -355,16 +356,37 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
 
 /* Phone on its side */
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
-  .growth { --side: 78svh; }
-  .grow-n { left: calc(var(--side) + 28px); bottom: auto; top: 11svh; font-size: 40svh; }
-  .grow-copy { left: calc(var(--side) + 28px); height: auto; bottom: 8svh; width: auto; right: 24px; padding: 0; color: var(--white); }
+  .growth { --side: calc(78 * var(--vh)); }
+  .grow-n { left: calc(var(--side) + 28px); bottom: auto; top: calc(11 * var(--vh)); font-size: calc(40 * var(--vh)); }
+  .grow-copy { left: calc(var(--side) + 28px); height: auto; bottom: calc(8 * var(--vh)); width: auto; right: 24px; padding: 0; color: var(--white); }
   .grow-copy p + p { display: none; }
   .grow-h { font-size: 1.5rem; margin: 0; }
   .hero-copy { left: auto; width: 340px; }
   .hero-copy .btn:not(.btn-line) { background: var(--ink); border-color: var(--ink); color: var(--white); }
   .hero-stage { left: 30%; }
-  .rise-dots { left: auto; right: var(--gut); transform: none; width: 84svh; bottom: 8svh; }
+  .rise-dots { left: auto; right: var(--gut); transform: none; width: calc(84 * var(--vh)); bottom: calc(8 * var(--vh)); }
   .rise-n { font-size: 11vw; }
+}
+
+/* =====================================================================
+   Phones and tablets show the desktop design, zoomed out (viewport width
+   1024 in each page). Their screens are tall, so a "screen" of the design is
+   a fixed landscape height, and text is set larger to survive the shrinking.
+   ===================================================================== */
+@media (min-width: 901px) {
+  .wide { --vh: 6.6px; }
+  .wide .nav { position: absolute; transform: none !important; }
+  .wide #swarm { position: absolute; inset: 0 auto auto 0; }
+  .phone { font-size: 22px; --nav-h: 104px; }
+  .phone .hero { --vh: 9.2px; }
+  .phone .hero-stage { height: 740px; right: -20px; }
+  .phone .hero-copy { width: 370px; }
+  .phone .lane-list li::before { width: calc(100vw + 194px); height: 50px; }
+  .phone .t-trip .huge { font-size: 112px; }
+  .phone .nav { border-radius: 20px; padding: 8px 8px 8px 26px; }
+  .phone .nav nav a { padding: 20px 20px; border-radius: 14px; }
+  .phone .btn { min-height: 78px; padding: 0 30px; border-radius: 16px; }
+  .phone .replies button { min-height: 72px; padding: 0 26px; border-radius: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
