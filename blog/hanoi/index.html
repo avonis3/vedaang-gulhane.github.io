@@ -1,697 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hanoi guide: exact places and prices | Vedaang Gulhane</title>
-<meta name="description" content="14 things to do in Hanoi with exact prices, what to skip, day trips to Ninh Binh, Ha Long Bay and Sapa, and how to plan 2–3 days. Prices checked December 2026." />
-<link rel="canonical" href="https://vedaang.life/blog/hanoi/" />
-<meta property="og:type" content="article" />
-<meta property="og:title" content="Hanoi guide: exact places and prices" />
-<meta property="og:description" content="Everything paid on this list adds up to about $41.50. 14 things to do, what to skip, and three day trips." />
-<meta property="og:url" content="https://vedaang.life/blog/hanoi/" />
-<meta name="theme-color" content="#EDB72F" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    /* Hanoi: ochre colonial walls, green shutters, red lanterns */
-    --wall: #EDB72F;
-    --wall-deep: #D9A21B;
-    --shutter: #16412F;
-    --shutter-soft: #2A5E47;
-    --lantern: #C33B2A;
-    --paper: #FBF8F1;
-    --receipt: #FFFEFA;
-    --ink: #1A2420;
-    --muted: #5C6661;
-    --line: #E6DFCF;
-    /* vedaang.life chrome */
-    --night: #080c14;
-    --night-line: #1e2d45;
-    --night-muted: #94a3b8;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
-  }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body {
-    -webkit-tap-highlight-color: rgba(237,183,47,0.3);
-    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-    background: var(--paper); color: var(--ink);
-    line-height: 1.65; -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--lantern); outline-offset: 3px; border-radius: 4px; }
-
-  /* TOP BAR (matches the homepage) */
-  .topbar {
-    position: sticky; top: 0; z-index: 50;
-    height: 60px; padding: 0 5%;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(8,12,20,0.92); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--night-line);
-  }
-  .logo {
-    font-weight: 800; font-size: 1.15rem; text-decoration: none;
-    background: linear-gradient(135deg, #6366f1, #06b6d4);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .topbar nav { display: flex; gap: 1.75rem; }
-  .topbar nav a { color: var(--night-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
-  .topbar nav a:hover { color: #f1f5f9; }
-
-  /* HERO: a Hanoi-yellow wall */
-  .hero {
-    background: var(--wall);
-    color: var(--shutter);
-    padding: clamp(2.5rem, 6vw, 5rem) 5% clamp(3rem, 7vw, 6rem);
-    position: relative; overflow: hidden;
-  }
-  .hero-inner {
-    max-width: 1120px; margin: 0 auto;
-    display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3.5rem; align-items: center;
-  }
-  .crumb { font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
-  .crumb a { text-decoration: none; border-bottom: 1.5px solid currentColor; }
-  h1 { font-weight: 800; letter-spacing: -0.03em; }
-  .city {
-    display: block;
-    font-size: clamp(4.5rem, 14vw, 10.5rem);
-    line-height: 0.88; letter-spacing: -0.055em;
-    margin-left: -0.04em;
-  }
-  .h1-sub {
-    display: block; margin-top: 1.1rem;
-    font-size: clamp(1.4rem, 3.2vw, 2.1rem); line-height: 1.2; font-weight: 700;
-    max-width: 18ch;
-  }
-  .lede { margin-top: 1.25rem; font-size: 1.08rem; max-width: 50ch; color: #2b3b31; }
-  .byline { display: flex; align-items: center; gap: 0.85rem; margin-top: 2rem; flex-wrap: wrap; }
-  .byline img { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--shutter); object-fit: cover; }
-  .byline-name { font-weight: 700; line-height: 1.25; }
-  .byline-name a { text-decoration: none; font-weight: 500; font-size: 0.9rem; }
-  .byline-name a:hover { text-decoration: underline; }
-  .byline-meta { display: flex; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
-  .byline-meta span {
-    font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 100px;
-    background: rgba(22,65,47,0.1);
-  }
-
-  /* RECEIPT */
-  .receipt-slot { position: relative; padding-top: 10px; }
-  .receipt-slot::before {
-    content: ""; position: absolute; top: 0; left: -14px; right: -14px; height: 12px;
-    background: var(--shutter); border-radius: 6px; z-index: 2;
-    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
-  }
-  .receipt-clip { overflow: hidden; padding-bottom: 24px; }
-  .receipt {
-    background: var(--receipt); color: var(--ink);
-    font-family: var(--mono); font-size: 0.82rem; line-height: 1.55;
-    padding: 1.6rem 1.4rem 1.4rem;
-    box-shadow: 0 18px 30px -12px rgba(60,40,0,0.35);
-    position: relative;
-    transform-origin: top center;
-    animation: print 1.4s cubic-bezier(.2,.7,.2,1) 0.25s both;
-    /* zig-zag torn bottom */
-    -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
-      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
-            mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
-      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
-  }
-  @keyframes print { from { transform: translateY(-104%); } to { transform: translateY(0); } }
-  /* On phones the receipt starts below the fold: hold the print until it scrolls into view */
-  .receipt.wait { animation-play-state: paused; }
-  .receipt h2 {
-    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800;
-    font-size: 1.15rem; letter-spacing: -0.01em; text-align: center;
-  }
-  .receipt .r-sub { text-align: center; color: var(--muted); font-size: 0.75rem; margin-bottom: 0.9rem; }
-  .r-rule { border: 0; border-top: 1.5px dashed #cfc7b4; margin: 0.7rem 0; }
-  .receipt dl { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; }
-  .receipt dt a { text-decoration: none; }
-  .receipt dt a:hover { text-decoration: underline; }
-  .receipt dd { text-align: right; font-variant-numeric: tabular-nums; }
-  .r-total { font-weight: 600; font-size: 1.05rem; }
-  .r-free { color: var(--muted); font-size: 0.75rem; }
-  .r-free b { color: var(--shutter-soft); font-weight: 600; }
-  .r-thanks { text-align: center; margin-top: 0.8rem; font-size: 0.75rem; color: var(--muted); }
-
-  /* SHORT VERSION */
-  .short {
-    max-width: 1120px; margin: 0 auto; padding: 3rem 5% 1rem;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  }
-  .short div { padding: 0 1.5rem; border-left: 2px solid var(--wall); }
-  .short div:first-child { padding-left: 0; border-left: 0; }
-  .short h2 { font-size: 0.95rem; font-weight: 700; color: var(--shutter); margin-bottom: 0.2rem; }
-  .short p { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
-
-  /* TOOLBAR */
-  .toolbar {
-    position: sticky; top: 60px; z-index: 40;
-    background: rgba(251,248,241,0.94); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-    margin-top: 2.5rem;
-  }
-  .toolbar-inner {
-    max-width: 820px; margin: 0 auto; padding: 0.75rem 5%;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  }
-  .filters { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
-  .filters::-webkit-scrollbar { display: none; }
-  .chip-btn, .cur button {
-    font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
-    padding: 0.38rem 0.85rem; border-radius: 100px;
-    transition: background .15s, color .15s, border-color .15s;
-  }
-  .chip-btn:hover { border-color: var(--shutter-soft); }
-  .chip-btn[aria-pressed="true"] { background: var(--shutter); border-color: var(--shutter); color: #fff; }
-  .chip-btn .n { font-weight: 500; opacity: 0.6; margin-left: 0.2rem; }
-  .cur { display: flex; flex-shrink: 0; border: 1.5px solid var(--line); border-radius: 100px; background: #fff; padding: 2px; }
-  .cur button { border: 0; padding: 0.3rem 0.7rem; background: transparent; }
-  .cur button[aria-pressed="true"] { background: var(--wall); color: var(--shutter); }
-
-  /* ARTICLE BODY */
-  main { max-width: 820px; margin: 0 auto; padding: 0 5% 4rem; }
-  .part-title {
-    font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em;
-    color: var(--shutter); margin: 3rem 0 0.4rem;
-  }
-  .part-sub { color: var(--muted); margin-bottom: 1rem; max-width: 60ch; }
-
-  .spot {
-    display: grid; grid-template-columns: 3.2rem minmax(0,1fr); gap: 0 1rem;
-    padding: 1.9rem 0; border-top: 1px solid var(--line);
-  }
-  .spot[hidden] { display: none; }
-  .spot-num {
-    font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--wall-deep);
-    letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
-  }
-  .spot-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .spot h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
-  .cost {
-    font-family: var(--mono); font-size: 0.86rem; font-weight: 600; color: var(--shutter);
-    background: rgba(237,183,47,0.25); padding: 0.18rem 0.6rem; border-radius: 6px;
-    white-space: nowrap;
-  }
-  .cost.free { background: rgba(22,65,47,0.09); }
-  .where {
-    display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center;
-    font-size: 0.88rem; color: var(--muted); margin: 0.35rem 0 0.7rem;
-  }
-  .where a { color: var(--shutter-soft); font-weight: 600; text-decoration: none; }
-  .where a:hover { text-decoration: underline; }
-  .spot p.desc { font-size: 1.02rem; max-width: 62ch; }
-  .shop { font-family: var(--mono); font-size: 0.85rem; margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .shop > span { border: 1.5px dashed #d8cfb9; border-radius: 6px; padding: 0.15rem 0.55rem; }
-  .verdicts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
-  .verdict {
-    font-size: 0.92rem; padding: 0.55rem 0.85rem; border-radius: 10px; line-height: 1.45;
-    background: rgba(22,65,47,0.07); border-left: 4px solid var(--shutter-soft);
-  }
-  .verdict b { display: block; font-size: 0.8rem; color: var(--shutter-soft); }
-  .verdict.skip { background: rgba(195,59,42,0.07); border-left-color: var(--lantern); }
-  .verdict.skip b { color: var(--lantern); }
-  .tip { margin-top: 0.9rem; font-size: 0.95rem; color: #3d4843; padding-left: 1rem; border-left: 3px solid var(--wall); max-width: 62ch; }
-
-  .empty { padding: 2rem 0; color: var(--muted); border-top: 1px solid var(--line); }
-
-  /* DAY TRIPS */
-  .trips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.4rem; }
-  .trip {
-    background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 1.4rem;
-    display: flex; flex-direction: column;
-  }
-  .trip-dir { font-size: 0.82rem; font-weight: 600; color: var(--shutter-soft); display: flex; align-items: center; gap: 0.4rem; }
-  .trip-dir svg { flex-shrink: 0; }
-  .trip h3 { font-size: 1.15rem; font-weight: 700; margin: 0.4rem 0 0.5rem; line-height: 1.3; }
-  .trip p { font-size: 0.93rem; color: #3d4843; flex: 1; }
-  .trip .cost { align-self: flex-start; margin-top: 1rem; white-space: normal; }
-
-  /* CLOSING */
-  .closing {
-    margin-top: 3.5rem; padding: 2rem; border-radius: 22px;
-    background: var(--shutter); color: #f3efe3;
-    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1.5rem; align-items: center;
-  }
-  .closing h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--wall); }
-  .closing p { color: #cfd8d2; margin-top: 0.3rem; max-width: 46ch; }
-  .closing-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-  .btn {
-    font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; text-decoration: none;
-    padding: 0.75rem 1.2rem; border-radius: 12px; border: 0; white-space: nowrap;
-    display: inline-flex; align-items: center; gap: 0.5rem;
-  }
-  .btn-wall { background: var(--wall); color: var(--shutter); }
-  .btn-wall:hover { background: #f5c74e; }
-  .btn-ghost { background: transparent; color: #f3efe3; border: 1.5px solid rgba(243,239,227,0.35); }
-  .btn-ghost:hover { border-color: #f3efe3; }
-  .checked { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
-
-  footer {
-    background: var(--night); color: #64748b; text-align: center;
-    padding: 2rem 5%; font-size: 0.82rem; border-top: 1px solid var(--night-line);
-  }
-  footer a { color: #818cf8; text-decoration: none; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
-    background: var(--ink); color: #fff; padding: 0.6rem 1rem; border-radius: 10px; font-size: 0.9rem;
-    transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    .receipt-slot { max-width: 360px; width: 100%; justify-self: center; }
-    .short { grid-template-columns: 1fr 1fr; gap: 1.5rem 0; }
-    .short div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .trips { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 600px) {
-    html { scroll-padding-top: 118px; }
-    .topbar { height: 52px; padding: 0 16px; }
-    .topbar nav { gap: 1.1rem; }
-    .topbar nav a.hide-sm { display: none; }
-    .topbar nav a { padding: 0.5rem 0; }
-
-    .hero { padding: 1.6rem 16px 2.4rem; }
-    .crumb { font-size: 0.85rem; margin-bottom: 0.6rem; }
-    .h1-sub { font-size: 1.45rem; margin-top: 0.8rem; }
-    .lede { font-size: 1rem; margin-top: 0.9rem; }
-    .byline { margin-top: 1.4rem; gap: 0.7rem; }
-    .byline img { width: 42px; height: 42px; }
-    .byline-meta { margin-left: 0; width: 100%; }
-    .hero-inner { gap: 2rem; }
-    .receipt-slot { max-width: none; padding-left: 10px; padding-right: 10px; }
-    .receipt-slot::before { left: 0; right: 0; }
-    .receipt { font-size: 0.8rem; padding: 1.3rem 1.1rem 1.2rem; }
-
-    .short { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; padding: 2rem 16px 0; }
-    .short div, .short div:first-child, .short div:nth-child(3) { padding: 0 0 0 0.75rem; border-left: 2px solid var(--wall); }
-    .short h2 { font-size: 0.9rem; }
-    .short p { font-size: 0.85rem; }
-
-    .toolbar { top: 52px; margin-top: 2rem; }
-    .toolbar-inner { padding: 0.55rem 0 0.55rem 16px; gap: 0.5rem; }
-    .filters {
-      flex: 1; min-width: 0; padding-right: 1.5rem;
-      -webkit-mask: linear-gradient(90deg, #000 85%, transparent);
-              mask: linear-gradient(90deg, #000 85%, transparent);
-    }
-    .chip-btn { min-height: 38px; padding: 0.4rem 0.85rem; }
-    .cur { margin-right: 16px; }
-    .cur button { min-height: 32px; padding: 0.25rem 0.6rem; }
-    .cur .cur-long { display: none; }
-
-    main { padding: 0 16px 3rem; }
-    .part-title { font-size: 1.55rem; margin-top: 2.2rem; }
-    .spot { grid-template-columns: 2rem minmax(0,1fr); gap: 0 0.6rem; padding: 1.5rem 0; }
-    .spot-num { font-size: 1.5rem; }
-    .spot h3 { font-size: 1.12rem; }
-    .spot-head { gap: 0.45rem; }
-    .spot p.desc { font-size: 1rem; }
-    .where { font-size: 0.85rem; margin-bottom: 0.6rem; }
-    .where a { display: inline-block; padding: 0.35rem 0; }
-    .verdict { flex: 1 1 100%; }
-    .tip { font-size: 0.93rem; }
-
-    .trip { padding: 1.2rem; border-radius: 16px; }
-    .closing { grid-template-columns: 1fr; padding: 1.5rem; border-radius: 18px; }
-    .closing h2 { font-size: 1.3rem; }
-    .closing-actions { flex-direction: column; }
-    .btn { justify-content: center; width: 100%; padding: 0.85rem 1.2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .receipt { animation: none; }
-  }
-</style>
+<meta name="description" content="14 things to do in Hanoi with exact prices, what to skip, day trips to Ninh Binh, Ha Long Bay and Sapa, and how to plan 2–3 days. Prices checked December 2026.">
+<link rel="canonical" href="https://vedaang.life/blog/hanoi/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hanoi guide: exact places and prices">
+<meta property="og:description" content="Everything paid on this list adds up to about $41.50. 14 things to do, what to skip, and three day trips.">
+<meta property="og:url" content="https://vedaang.life/blog/hanoi/">
+<meta name="theme-color" content="#FFB7D5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-
-<header class="topbar">
-  <a href="/" class="logo" aria-label="Vedaang Gulhane, home">VG.</a>
-  <nav aria-label="Site">
-    <a href="/" class="hide-sm">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">Instagram</a>
+<body class="trip">
+<a class="skip" href="#spots">Skip to the list</a>
+<header class="nav home" id="nav">
+  <a class="nav-name" href="../../" translate="no">Vedaang Gulhane</a>
+  <nav aria-label="Main">
+    <a href="../../">Home</a>
+    <a href="../">Travel notes</a>
+    <a class="nav-cta" href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">Instagram</a>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <p class="crumb"><a href="/blog/">Travel notes</a> / Vietnam</p>
-      <h1>
-        <span class="city" lang="vi">Hà Nội</span>
-        <span class="h1-sub">Exact places, real prices, and what to skip</span>
-      </h1>
-      <p class="lede">The best things I did in Hanoi, what each one costs, and the few things that weren't worth it. Plan 2–3 days in the city, plus one for a day trip.</p>
-      <div class="byline">
-        <img src="/blog/avatar.jpg?v=2" alt="Vedaang Gulhane" width="46" height="46" />
-        <div class="byline-name">
-          Vedaang Gulhane<br />
-          <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">@avo.explore</a>
-        </div>
-        <div class="byline-meta">
-          <span>December 2026</span>
-          <span>6 min read</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="receipt-slot" aria-label="What the whole list costs">
-      <div class="receipt-clip">
-        <div class="receipt">
-          <h2>Hanoi, all in</h2>
-          <p class="r-sub">Every paid thing on this list</p>
-          <hr class="r-rule" />
-          <dl>
-            <dt><a href="#food-tour">Street food tour</a></dt><dd class="price" data-usd="17">$17.00</dd>
-            <dt><a href="#beer-street">Beer on Ta Hien</a></dt><dd class="price" data-usd="0.5">$0.50</dd>
-            <dt><a href="#water-puppets">Water puppets</a></dt><dd class="price" data-usd="5">$5.00</dd>
-            <dt><a href="#night-bus">Night bus tour</a></dt><dd class="price" data-usd="6">$6.00</dd>
-            <dt><a href="#temple">Temple of Literature</a></dt><dd class="price" data-usd="3" data-vnd="70000">$3.00</dd>
-            <dt><a href="#hoa-lo">Hoa Lo Prison</a></dt><dd class="price" data-usd="2" data-vnd="50000">$2.00</dd>
-            <dt><a href="#massage">Foot massage</a></dt><dd class="price" data-usd="8">$8.00</dd>
-          </dl>
-          <hr class="r-rule" />
-          <dl class="r-total"><dt>Total</dt><dd id="receipt-total">$41.50</dd></dl>
-          <hr class="r-rule" />
-          <p class="r-free"><b>Free:</b> Train Street, Hoan Kiem Lake, Dong Xuan Market, Ho Chi Minh Mausoleum, Grand World entry</p>
-          <p class="r-free" style="margin-top:.4rem">Not counted: shopping, coffee and drinks</p>
-          <p class="r-thanks">Cảm ơn! Come again</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="short" aria-label="The short version">
-  <div><h2>Where to stay</h2><p>The Old Quarter. Most of this list is walking distance.</p></div>
-  <div><h2>How long</h2><p>2–3 days for Hanoi, plus a day for Ninh Binh or Ha Long Bay.</p></div>
-  <div><h2>Getting around</h2><p>Grab for cars and bikes. Cheap, and you see the price before you book.</p></div>
-  <div><h2>Money</h2><p>Carry cash for markets, street food and ticket counters. $1 is about 26,000 dong.</p></div>
-</section>
-
-<div class="toolbar">
-  <div class="toolbar-inner">
-    <div class="filters" role="group" aria-label="Filter places">
-      <button class="chip-btn" data-filter="all" aria-pressed="true">All <span class="n">14</span></button>
-      <button class="chip-btn" data-filter="free" aria-pressed="false">Free <span class="n"></span></button>
-      <button class="chip-btn" data-filter="night" aria-pressed="false">After dark <span class="n"></span></button>
-      <button class="chip-btn" data-filter="food" aria-pressed="false">Food &amp; drink <span class="n"></span></button>
-      <button class="chip-btn" data-filter="history" aria-pressed="false">History <span class="n"></span></button>
-    </div>
-    <div class="cur" role="group" aria-label="Show prices in">
-      <button data-cur="usd" aria-pressed="true" aria-label="US dollars"><span class="cur-long">USD </span>$</button>
-      <button data-cur="vnd" aria-pressed="false" aria-label="Vietnamese dong"><span class="cur-long">Dong </span>₫</button>
-    </div>
-  </div>
-</div>
-
 <main>
-  <h2 class="part-title">14 things to do in Hanoi</h2>
-  <p class="part-sub">In the order I'd recommend them. Prices are per person.</p>
+  <section class="sec city" id="top">
+    <p class="crumb"><a href="../">Travel notes</a></p>
+    <h1 class="giant" data-fit="2" lang="vi" aria-label="Hà Nội"><span aria-hidden="true">Hà</span><span aria-hidden="true">Nội</span></h1>
+    <div class="over city-say">
+      <p class="city-sub">Exact places, real prices, and what to skip</p>
+      <p>The best things I did in Hanoi, what each one costs, and the few things that weren’t worth it. Plan 2–3 days in the city, plus one for a day trip.</p>
+      <p class="by"><img src="../../img/face.png" width="132" height="132" alt=""><span><b>Vedaang Gulhane</b><br>December 2026, 6 min read</span></p>
+    </div>
+  </section>
 
-  <div id="spots">
-
-    <article class="spot" id="food-tour" data-tags="food night">
-      <div class="spot-num">1</div>
+  <section class="sec bill" id="bill">
+    <div class="bill-scene">
       <div>
-        <div class="spot-head"><h3>Old Quarter street food tour</h3><span class="cost">about <span class="price" data-usd="17">$17</span></span></div>
-        <p class="where"><span>Evenings · book on GetYourGuide or Klook</span></p>
-        <p class="desc">An evening walk through the Old Quarter eating bánh xèo (crispy rice pancakes), banana fritters, pho and dessert, ending at Train Street. The best way to start your trip, and an easy way to meet other travellers.</p>
-        <div class="verdicts">
-          <p class="verdict"><b>Best stop</b>Phở Hà, a Michelin Bib Gourmand spot and my pick for the best pho in Vietnam.</p>
-          <p class="verdict skip"><b>Skip</b>The tofu pudding.</p>
+        <h2>Everything paid on this list</h2>
+        <p class="bill-n" id="bill-n">$41.50</p>
+      </div>
+      <div>
+        <ul class="bill-list" id="bill-list">
+          <li><a href="#food-tour">Street food tour</a><span class="price" data-usd="17">$17</span></li>
+          <li><a href="#beer-street">Beer on Ta Hien</a><span class="price" data-usd="0.5">$0.50</span></li>
+          <li><a href="#water-puppets">Water puppets</a><span class="price" data-usd="5">$5</span></li>
+          <li><a href="#night-bus">Night bus tour</a><span class="price" data-usd="6">$6</span></li>
+          <li><a href="#temple">Temple of Literature</a><span class="price" data-usd="3" data-vnd="70000">$3</span></li>
+          <li><a href="#hoa-lo">Hoa Lo Prison</a><span class="price" data-usd="2" data-vnd="50000">$2</span></li>
+          <li><a href="#massage">Foot massage</a><span class="price" data-usd="8">$8</span></li>
+        </ul>
+        <p class="bill-free"><b>Free:</b> Train Street, Hoan Kiem Lake, Dong Xuan Market, Ho Chi Minh Mausoleum, Grand World entry. Shopping, coffee and drinks aren’t counted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec list" id="spots">
+    <div class="over">
+      <h2>14 things to do in Hanoi</h2>
+      <p class="list-say">In the order I’d recommend them. Prices are per person. Tap one for the details.</p>
+      <dl class="facts">
+        <div><dt>Where to stay</dt><dd>The Old Quarter. Most of this list is walking distance.</dd></div>
+        <div><dt>How long</dt><dd>2–3 days for Hanoi, plus a day for Ninh Binh or Ha Long Bay.</dd></div>
+        <div><dt>Getting around</dt><dd>Grab for cars and bikes. Cheap, and you see the price before you book.</dd></div>
+        <div><dt>Money</dt><dd>Carry cash for markets, street food and ticket counters. $1 is about 26,000 dong.</dd></div>
+      </dl>
+    </div>
+    <div class="bar">
+      <div class="chips" role="group" aria-label="Filter places">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="free" aria-pressed="false">Free</button>
+        <button type="button" data-filter="night" aria-pressed="false">After dark</button>
+        <button type="button" data-filter="food" aria-pressed="false">Food &amp; drink</button>
+        <button type="button" data-filter="history" aria-pressed="false">History</button>
+      </div>
+      <div class="cur" role="group" aria-label="Show prices in">
+        <button type="button" data-cur="usd" aria-pressed="true" aria-label="US dollars">$</button>
+        <button type="button" data-cur="vnd" aria-pressed="false" aria-label="Vietnamese dong">₫</button>
+      </div>
+    </div>
+    <div class="over spots">
+      <details class="spot" id="food-tour" data-tags="food night" open>
+        <summary><span class="spot-n">1</span><h3>Old Quarter street food tour</h3><span class="spot-p"><span class="price" data-usd="17">$17</span></span></summary>
+        <div class="spot-in">
+          <p class="where">Evenings, book on GetYourGuide or Klook</p>
+          <p>An evening walk through the Old Quarter eating bánh xèo (crispy rice pancakes), banana fritters, pho and dessert, ending at Train Street. The best way to start your trip, and an easy way to meet other travellers.</p>
+          <p><b>Best stop</b> Phở Hà, a Michelin Bib Gourmand spot and my pick for the best pho in Vietnam.</p>
+          <p><b>Skip</b> The tofu pudding.</p>
         </div>
-      </div>
-    </article>
-
-    <article class="spot" id="train-street" data-tags="free food">
-      <div class="spot-num">2</div>
-      <div>
-        <div class="spot-head"><h3>Train Street</h3><span class="cost free">free, or one drink</span></div>
-        <p class="where"><span>Old Quarter</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Hanoi+Train+Street" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">Sit at a café while the train rushes right past your table. Most food tours end here with a good seat and a drink included.</p>
-        <p class="tip">Going on your own? Buy a drink at one of the cafés and ask the owner when the next train is due. There are fewer trains now, so the times change.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="beer-street" data-tags="food night">
-      <div class="spot-num">3</div>
-      <div>
-        <div class="spot-head"><h3>Ta Hien Beer Street</h3><span class="cost">from <span class="price" data-usd="0.5">$0.50</span> a glass</span></div>
-        <p class="where"><span>Ta Hien St, Old Quarter · evenings</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Ta+Hien+Beer+Street+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">Tiny plastic stools, cheap fresh beer (bia hơi) and grilled street food. The busiest street in Hanoi at night, and the best place to people-watch.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="night-market" data-tags="night">
-      <div class="spot-num">4</div>
-      <div>
-        <div class="spot-head"><h3>Old Quarter weekend night market</h3><span class="cost">T-shirts from <span class="price" data-usd="2">$2</span></span></div>
-        <p class="where"><span>Fri–Sun, 6–11pm · Hang Dao St to Dong Xuan Market</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Hanoi+Old+Quarter+Weekend+Night+Market" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">The cheapest shopping in all of Vietnam: clothes, football jerseys, souvenirs and street food along one long walking street.</p>
-        <p class="shop"><span>T-shirt <span class="price" data-usd="2">$2</span></span><span>Shorts <span class="price" data-usd="2">$2</span></span><span>5 pairs of socks <span class="price" data-usd="2">$2</span>–<span class="price" data-usd="3">$3</span></span></p>
-        <p class="tip">Bargain on everything, and keep your phone and wallet close in the crowd.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="hoan-kiem" data-tags="free night">
-      <div class="spot-num">5</div>
-      <div>
-        <div class="spot-head"><h3>Hoan Kiem Lake and the weekend walking street</h3><span class="cost free">free</span></div>
-        <p class="where"><span>Centre of the Old Quarter</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoan+Kiem+Lake+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">Go around sunset for the flowers and the skyline. On weekend evenings the roads around the lake close to traffic and the whole area turns into one big walking street.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="water-puppets" data-tags="history night">
-      <div class="spot-num">6</div>
-      <div>
-        <div class="spot-head"><h3>Thang Long Water Puppet Show</h3><span class="cost">from <span class="price" data-usd="5">$5</span></span></div>
-        <p class="where"><span>57B Dinh Tien Hoang, next to Hoan Kiem Lake</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Thang+Long+Water+Puppet+Theatre+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">A 50-minute show with puppets performing on water to live traditional music. About as Hanoi as it gets.</p>
-        <p class="tip">Book online a day before. Evening shows sell out, especially from November to March.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="night-bus" data-tags="night">
-      <div class="spot-num">7</div>
-      <div>
-        <div class="spot-head"><h3>Open-top night bus tour</h3><span class="cost">from <span class="price" data-usd="6">$6</span> on Klook</span></div>
-        <p class="where"><span>City Sightseeing counter near Hoan Kiem Lake</span><a href="https://www.google.com/maps/search/?api=1&amp;query=City+Sightseeing+Hanoi+Hoan+Kiem" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">A non-stop double-decker ride past St. Joseph's Cathedral, the Opera House and the National Assembly, all lit up at night. The easiest way to see the whole city in one go.</p>
-        <p class="tip">Don't sit in the very front row of the top deck. You miss the best angles for photos and videos.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="grand-world" data-tags="free">
-      <div class="spot-num">8</div>
-      <div>
-        <div class="spot-head"><h3>Grand World, the "Venice" of Hanoi</h3><span class="cost free">free entry</span></div>
-        <p class="where"><span>Ocean City, east of Hanoi · plan half a day</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+World+Ocean+City+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">An Italian-style canal town with gondola rides and colourful European buildings, with a Korean street (K-Town) right next to it. Gondola rides cost extra.</p>
-        <p class="tip">The free VinBus route OCT2 runs from Hoan Kiem Lake to Ocean City.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="temple" data-tags="history">
-      <div class="spot-num">9</div>
-      <div>
-        <div class="spot-head"><h3>Temple of Literature</h3><span class="cost">about <span class="price" data-usd="3" data-vnd="70000">$3</span></span></div>
-        <p class="where"><span>Dong Da · 8am–5pm</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Temple+of+Literature+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">Vietnam's first university: old courtyards, gates and gardens. Quiet and beautiful in the morning.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="hoa-lo" data-tags="history">
-      <div class="spot-num">10</div>
-      <div>
-        <div class="spot-head"><h3>Hoa Lo Prison</h3><span class="cost">about <span class="price" data-usd="2" data-vnd="50000">$2</span></span></div>
-        <p class="where"><span>1 Hoa Lo St · 8am–5pm</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoa+Lo+Prison+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">A French colonial prison, now a museum. Heavy, but one of the most interesting places in the city.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="mausoleum" data-tags="free history">
-      <div class="spot-num">11</div>
-      <div>
-        <div class="spot-head"><h3>Ho Chi Minh Mausoleum</h3><span class="cost free">free</span></div>
-        <p class="where"><span>Ba Dinh Square · 8–11am · closed Mon and Fri</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Chi+Minh+Mausoleum+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">Go early, because it closes before lunch.</p>
-        <p class="tip">Dress modestly: shoulders and knees covered.</p>
-      </div>
-    </article>
-
-    <article class="spot" id="tranquil" data-tags="food">
-      <div class="spot-num">12</div>
-      <div>
-        <div class="spot-head"><h3>Tranquil Books &amp; Coffee</h3></div>
-        <p class="where"><span>5 Nguyen Quang Bich, Hoan Kiem</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Tranquil+Books+and+Coffee+5+Nguyen+Quang+Bich+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">A beautiful book café. Good for sitting, chilling or working for a few hours.</p>
-        <div class="verdicts">
-          <p class="verdict"><b>Order</b>The egg coffee.</p>
-          <p class="verdict skip"><b>Skip</b>The Turkish eggs.</p>
+      </details>
+      <details class="spot" id="train-street" data-tags="free food">
+        <summary><span class="spot-n">2</span><h3>Train Street</h3><span class="spot-p">Free</span></summary>
+        <div class="spot-in">
+          <p class="where">Old Quarter</p>
+          <p>Sit at a café while the train rushes right past your table. Most food tours end here with a good seat and a drink included.</p>
+          <p><b>Cost</b> free, or one drink</p>
+          <p><b>Tip</b> Going on your own? Buy a drink at one of the cafés and ask the owner when the next train is due. There are fewer trains now, so the times change.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Hanoi+Train+Street" target="_blank" rel="noopener">Open in Maps</a>
         </div>
-      </div>
-    </article>
+      </details>
+      <details class="spot" id="beer-street" data-tags="food night">
+        <summary><span class="spot-n">3</span><h3>Ta Hien Beer Street</h3><span class="spot-p"><span class="price" data-usd="0.5">$0.50</span></span></summary>
+        <div class="spot-in">
+          <p class="where">Ta Hien St, Old Quarter, evenings</p>
+          <p>Tiny plastic stools, cheap fresh beer (bia hơi) and grilled street food. The busiest street in Hanoi at night, and the best place to people-watch.</p>
+          <p><b>Cost</b> from <span class="price" data-usd="0.5">$0.50</span> a glass</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Ta+Hien+Beer+Street+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="night-market" data-tags="night">
+        <summary><span class="spot-n">4</span><h3>Old Quarter weekend night market</h3><span class="spot-p"><small>from</small> <span class="price" data-usd="2">$2</span></span></summary>
+        <div class="spot-in">
+          <p class="where">Fri–Sun, 6–11pm, Hang Dao St to Dong Xuan Market</p>
+          <p>The cheapest shopping in all of Vietnam: clothes, football jerseys, souvenirs and street food along one long walking street.</p>
+          <p>T-shirts <span class="price" data-usd="2">$2</span>, shorts <span class="price" data-usd="2">$2</span>, 5 pairs of socks <span class="price" data-usd="2">$2</span>–<span class="price" data-usd="3">$3</span>.</p>
+          <p><b>Tip</b> Bargain on everything, and keep your phone and wallet close in the crowd.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Hanoi+Old+Quarter+Weekend+Night+Market" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="hoan-kiem" data-tags="free night">
+        <summary><span class="spot-n">5</span><h3>Hoan Kiem Lake and the weekend walking street</h3><span class="spot-p">Free</span></summary>
+        <div class="spot-in">
+          <p class="where">Centre of the Old Quarter</p>
+          <p>Go around sunset for the flowers and the skyline. On weekend evenings the roads around the lake close to traffic and the whole area turns into one big walking street.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Hoan+Kiem+Lake+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="water-puppets" data-tags="history night">
+        <summary><span class="spot-n">6</span><h3>Thang Long Water Puppet Show</h3><span class="spot-p"><span class="price" data-usd="5">$5</span></span></summary>
+        <div class="spot-in">
+          <p class="where">57B Dinh Tien Hoang, next to Hoan Kiem Lake</p>
+          <p>A 50-minute show with puppets performing on water to live traditional music. About as Hanoi as it gets.</p>
+          <p><b>Tip</b> Book online a day before. Evening shows sell out, especially from November to March.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Thang+Long+Water+Puppet+Theatre+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="night-bus" data-tags="night">
+        <summary><span class="spot-n">7</span><h3>Open-top night bus tour</h3><span class="spot-p"><span class="price" data-usd="6">$6</span></span></summary>
+        <div class="spot-in">
+          <p class="where">City Sightseeing counter near Hoan Kiem Lake</p>
+          <p>A non-stop double-decker ride past St. Joseph’s Cathedral, the Opera House and the National Assembly, all lit up at night. The easiest way to see the whole city in one go.</p>
+          <p><b>Cost</b> from <span class="price" data-usd="6">$6</span> on Klook</p>
+          <p><b>Tip</b> Don’t sit in the very front row of the top deck. You miss the best angles for photos and videos.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=City+Sightseeing+Hanoi+Hoan+Kiem" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="grand-world" data-tags="free">
+        <summary><span class="spot-n">8</span><h3>Grand World, the “Venice” of Hanoi</h3><span class="spot-p">Free</span></summary>
+        <div class="spot-in">
+          <p class="where">Ocean City, east of Hanoi, plan half a day</p>
+          <p>An Italian-style canal town with gondola rides and colourful European buildings, with a Korean street (K-Town) right next to it. Gondola rides cost extra.</p>
+          <p><b>Tip</b> The free VinBus route OCT2 runs from Hoan Kiem Lake to Ocean City.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Grand+World+Ocean+City+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="temple" data-tags="history">
+        <summary><span class="spot-n">9</span><h3>Temple of Literature</h3><span class="spot-p"><span class="price" data-usd="3" data-vnd="70000">$3</span></span></summary>
+        <div class="spot-in">
+          <p class="where">Dong Da, 8am–5pm</p>
+          <p>Vietnam’s first university: old courtyards, gates and gardens. Quiet and beautiful in the morning.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Temple+of+Literature+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="hoa-lo" data-tags="history">
+        <summary><span class="spot-n">10</span><h3>Hoa Lo Prison</h3><span class="spot-p"><span class="price" data-usd="2" data-vnd="50000">$2</span></span></summary>
+        <div class="spot-in">
+          <p class="where">1 Hoa Lo St, 8am–5pm</p>
+          <p>A French colonial prison, now a museum. Heavy, but one of the most interesting places in the city.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Hoa+Lo+Prison+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="mausoleum" data-tags="free history">
+        <summary><span class="spot-n">11</span><h3>Ho Chi Minh Mausoleum</h3><span class="spot-p">Free</span></summary>
+        <div class="spot-in">
+          <p class="where">Ba Dinh Square, 8–11am, closed Mon and Fri</p>
+          <p>Go early, because it closes before lunch.</p>
+          <p><b>Tip</b> Dress modestly: shoulders and knees covered.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Ho+Chi+Minh+Mausoleum+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="tranquil" data-tags="food">
+        <summary><span class="spot-n">12</span><h3>Tranquil Books &amp; Coffee</h3><span class="spot-p"></span></summary>
+        <div class="spot-in">
+          <p class="where">5 Nguyen Quang Bich, Hoan Kiem</p>
+          <p>A beautiful book café. Good for sitting, chilling or working for a few hours.</p>
+          <p><b>Order</b> The egg coffee.</p>
+          <p><b>Skip</b> The Turkish eggs.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Tranquil+Books+and+Coffee+5+Nguyen+Quang+Bich+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="dong-xuan" data-tags="free">
+        <summary><span class="spot-n">13</span><h3>Dong Xuan Market</h3><span class="spot-p">Free</span></summary>
+        <div class="spot-in">
+          <p class="where">Old Quarter, daytime</p>
+          <p>Hanoi’s biggest indoor market. Busy, local, and worth a wander during the day.</p>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Dong+Xuan+Market+Hanoi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </details>
+      <details class="spot" id="massage" data-tags="">
+        <summary><span class="spot-n">14</span><h3>Foot spa or massage</h3><span class="spot-p"><span class="price" data-usd="8">$8</span></span></summary>
+        <div class="spot-in">
+          <p class="where">All over the Old Quarter</p>
+          <p>Exactly what you need after a full day of walking.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
-    <article class="spot" id="dong-xuan" data-tags="free">
-      <div class="spot-num">13</div>
-      <div>
-        <div class="spot-head"><h3>Dong Xuan Market</h3><span class="cost free">free</span></div>
-        <p class="where"><span>Old Quarter · daytime</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Dong+Xuan+Market+Hanoi" target="_blank" rel="noopener">Open in Maps</a></p>
-        <p class="desc">Hanoi's biggest indoor market. Busy, local, and worth a wander during the day.</p>
-      </div>
-    </article>
+  <section class="sec trips" id="day-trips">
+    <div class="over">
+      <h2>Day trips from Hanoi</h2>
+      <p class="list-say">If you only have time for one, Ninh Binh is the one I’d pick.</p>
+      <ul class="deck" tabindex="0" aria-label="Day trips, scroll sideways">
+        <li><b>2 hrs</b><span><strong>Ninh Binh (Trang An / Tam Coc)</strong>About 2 hours south. Boat rides through limestone mountains and rice fields. Cheaper and less crowded than Ha Long Bay.<em>Day tours from <span class="price" data-usd="40">$40</span></em></span></li>
+        <li><b>2.5 hrs</b><span><strong>Ha Long Bay</strong>About 2.5 hours east. The bus ride eats most of the day, so do an overnight cruise if you have the time.<em>Day cruise with pickup from <span class="price" data-usd="50">$50</span></em></span></li>
+        <li><b>1 night</b><span><strong>Sapa</strong>Overnight bus, north-west. Mountains, the Fansipan cable car and the best weather in Vietnam. HK Bus Lines, booked on Klook. The full video is on my YouTube, Avo Explore.<em>Sleeper bus about <span class="price" data-usd="19">$19</span></em></span></li>
+      </ul>
+    </div>
+  </section>
 
-    <article class="spot" id="massage" data-tags="">
-      <div class="spot-num">14</div>
-      <div>
-        <div class="spot-head"><h3>Foot spa or massage</h3><span class="cost">about <span class="price" data-usd="8">$8</span></span></div>
-        <p class="where"><span>All over the Old Quarter</span></p>
-        <p class="desc">Exactly what you need after a full day of walking.</p>
-      </div>
-    </article>
-
-    <p class="empty" id="empty" hidden>Nothing here matches that filter. <a href="#spots" data-reset>Show all 14 places</a>.</p>
-  </div>
-
-  <h2 class="part-title" id="day-trips">Day trips from Hanoi</h2>
-  <p class="part-sub">If you only have time for one, Ninh Binh is the one I'd pick.</p>
-  <div class="trips">
-    <article class="trip">
-      <p class="trip-dir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>About 2 hours south</p>
-      <h3>Ninh Binh (Trang An / Tam Coc)</h3>
-      <p>Boat rides through limestone mountains and rice fields. Cheaper and less crowded than Ha Long Bay.</p>
-      <span class="cost">day tours from <span class="price" data-usd="40">$40</span></span>
-    </article>
-    <article class="trip">
-      <p class="trip-dir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>About 2.5 hours east</p>
-      <h3>Ha Long Bay</h3>
-      <p>The famous bay of limestone islands. The bus ride eats most of the day, so do an overnight cruise if you have the time.</p>
-      <span class="cost">day cruise with pickup from <span class="price" data-usd="50">$50</span></span>
-    </article>
-    <article class="trip">
-      <p class="trip-dir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg>Overnight bus, north-west</p>
-      <h3>Sapa</h3>
-      <p>Mountains, the Fansipan cable car and the best weather in Vietnam. HK Bus Lines, booked on Klook. The full video is on my YouTube, Avo Explore.</p>
-      <span class="cost">sleeper bus about <span class="price" data-usd="19">$19</span></span>
-    </article>
-  </div>
-
-  <aside class="closing">
-    <div>
+  <section class="sec bye">
+    <picture class="peek"><source srcset="../../img/me.avif" type="image/avif"><img src="../../img/me.png" width="1254" height="1254" loading="lazy" alt="Vedaang Gulhane"></picture>
+    <div class="over bye-in">
       <h2>I travel, you steal my itineraries</h2>
       <p>Reels from every stop on this list are on Instagram. Follow along for the next guide.</p>
+      <div class="actions">
+        <a class="btn btn-pink" href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">Follow @avo.explore</a>
+        <button class="btn btn-line" type="button" id="share">Share this guide</button>
+      </div>
+      <p class="checked">Prices checked in December 2026. They change, so double-check on the day.</p>
     </div>
-    <div class="closing-actions">
-      <a class="btn btn-wall" href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">Follow @avo.explore</a>
-      <button class="btn btn-ghost" id="share" type="button">Share this guide</button>
-    </div>
-  </aside>
-
-  <p class="checked">Prices checked in December 2026. They change, so double-check on the day.</p>
+  </section>
 </main>
-
-<footer>
-  Vedaang Gulhane · <a href="/">vedaang.life</a> · <a href="/blog/">More travel notes</a>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  var RATE = 26000;
-
-  // Print the receipt when it comes into view
-  var receipt = document.querySelector('.receipt');
-  if ('IntersectionObserver' in window && receipt.getBoundingClientRect().top > window.innerHeight * 0.85) {
-    receipt.classList.add('wait');
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { receipt.classList.remove('wait'); io.disconnect(); }
-    }, { rootMargin: '0px 0px -25% 0px' });
-    io.observe(receipt.parentNode);
-  }
-  var spots = Array.prototype.slice.call(document.querySelectorAll('.spot'));
-  var chips = document.querySelectorAll('.chip-btn');
-  var empty = document.getElementById('empty');
-
-  // Counts on each filter chip
-  chips.forEach(function (c) {
-    var f = c.dataset.filter;
-    if (f === 'all') return;
-    var n = spots.filter(function (s) { return s.dataset.tags.split(' ').indexOf(f) > -1; }).length;
-    c.querySelector('.n').textContent = n;
-  });
-
-  function applyFilter(f) {
-    var shown = 0;
-    spots.forEach(function (s) {
-      var match = f === 'all' || s.dataset.tags.split(' ').indexOf(f) > -1;
-      s.hidden = !match;
-      if (match) shown++;
-    });
-    empty.hidden = shown > 0;
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === f ? 'true' : 'false'); });
-  }
-  chips.forEach(function (c) { c.addEventListener('click', function () { applyFilter(c.dataset.filter); }); });
-  document.querySelector('[data-reset]').addEventListener('click', function (e) { e.preventDefault(); applyFilter('all'); });
-
-  // Currency
-  function vndOf(el) { return el.dataset.vnd ? +el.dataset.vnd : +el.dataset.usd * RATE; }
-  function fmtVnd(v) {
-    var step = v >= 100000 ? 10000 : 1000;
-    return (Math.round(v / step) * step).toLocaleString('en-US') + '₫';
-  }
-  function fmtUsd(v, receipt) {
-    return '$' + (receipt || v % 1 ? v.toFixed(2) : String(v));
-  }
-  var prices = document.querySelectorAll('.price');
-  var receiptPrices = document.querySelectorAll('.receipt .price');
-  var totalEl = document.getElementById('receipt-total');
-  var curBtns = document.querySelectorAll('.cur button');
-
-  function setCurrency(cur) {
-    prices.forEach(function (el) {
-      var inReceipt = !!el.closest('.receipt');
-      el.textContent = cur === 'vnd' ? fmtVnd(vndOf(el)) : fmtUsd(+el.dataset.usd, inReceipt);
-    });
-    var usd = 0, vnd = 0;
-    receiptPrices.forEach(function (el) { usd += +el.dataset.usd; vnd += vndOf(el); });
-    totalEl.textContent = cur === 'vnd' ? fmtVnd(vnd) : fmtUsd(usd, true);
-    curBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cur === cur ? 'true' : 'false'); });
-    try { localStorage.setItem('avo-cur', cur); } catch (e) {}
-  }
-  curBtns.forEach(function (b) { b.addEventListener('click', function () { setCurrency(b.dataset.cur); }); });
-  try { if (localStorage.getItem('avo-cur') === 'vnd') setCurrency('vnd'); } catch (e) {}
-
-  // Share
-  var toast = document.getElementById('toast');
-  function say(msg) {
-    toast.textContent = msg; toast.classList.add('show');
-    setTimeout(function () { toast.classList.remove('show'); }, 2200);
-  }
-  document.getElementById('share').addEventListener('click', function () {
-    var data = { title: 'Hanoi guide: exact places and prices', url: location.href };
-    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(location.href).then(function () { say('Link copied'); }, function () { say('Copy the link from the address bar'); });
-    } else { say('Copy the link from the address bar'); }
-  });
-})();
-</script>
+<p class="said" id="said" role="status" aria-live="polite"></p>
+<script src="../blog.js"></script>
 </body>
 </html>
