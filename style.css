@@ -50,6 +50,10 @@ h2 {
 }
 h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-size: 1.45rem; line-height: 1.1; letter-spacing: -.01em; }
 
+/* Homepage running text is a touch smaller than the travel guides' */
+body:not(.trip) main { font-size: 1.03rem; }
+.keep { white-space: nowrap; }
+
 /* Nav */
 .nav {
   position: fixed; z-index: 40; top: max(14px, env(safe-area-inset-top)); left: var(--gut); right: var(--gut);
@@ -378,6 +382,7 @@ h3 { font-family: var(--display); font-weight: 800; font-stretch: 105%; font-siz
   .wide .nav { position: absolute; transform: none !important; }
   .wide #swarm { position: absolute; inset: 0 auto auto 0; }
   .phone { font-size: 22px; --nav-h: 104px; }
+  .phone .chat-note { margin-bottom: 62px; }
   .phone .hero { --vh: 9.2px; }
   .phone .hero-stage { height: 740px; right: -20px; }
   .phone .hero-copy { width: 370px; }
