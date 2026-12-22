@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../blog/blog.css">
+<link rel="stylesheet" href="../blog/blog.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="trip">
-<a class="skip" href="#guide">Skip to the guide</a>
+<a class="skip" href="#posts">Skip to the guides</a>
 <header class="nav home" id="nav">
   <a class="nav-name" href="../" translate="no">Vedaang Gulhane</a>
   <nav aria-label="Main">
@@ -26,32 +26,37 @@
 </header>
 
 <main>
-  <section class="sec top" id="top">
+  <section class="sec notes-top" id="top">
     <p class="crumb"><a href="../">Vedaang Gulhane</a></p>
-    <h1 class="giant" data-fit="2" aria-label="Travel notes"><span aria-hidden="true">Travel</span><span aria-hidden="true">notes</span></h1>
-    <p class="over top-say">I travel a lot and post the reels as <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">@avo.explore</a>. These are the full guides: exact places, what they cost, and what to skip.</p>
-    <picture class="peek"><source srcset="../img/me.avif" type="image/avif"><img src="../img/me.png" width="1254" height="1254" alt="Vedaang Gulhane looking over the Hanoi guide"></picture>
-    <a class="over wall-card" id="guide" href="hanoi/">
-      <span class="wall-city" lang="vi">Hà Nội</span>
-      <span class="wall-say">14 places and three day trips. Everything paid adds up to about $41.50.</span>
-      <span class="btn">Read the Hanoi guide</span>
-    </a>
+    <div class="over notes-head">
+      <h1>Travel notes</h1>
+      <p>I travel a lot and post the reels on Instagram as <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">@avo.explore</a>. These are the full guides: exact places, what they cost, and what to skip.</p>
+    </div>
   </section>
 
-  <section class="sec taste">
+  <section class="sec posts-sec">
     <div class="over">
-      <p class="m-only taste-say">I travel a lot and post the reels as <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">@avo.explore</a>. These are the full guides: exact places, what they cost, and what to skip.</p>
-      <h2>A taste of Hanoi</h2>
-      <ul class="deck" tabindex="0" aria-label="From the Hanoi guide, scroll sideways">
-        <li><a href="hanoi/#food-tour"><b>Eat</b><span>Phở Hà, a Michelin Bib Gourmand spot and my pick for the best pho in Vietnam. It’s a stop on the $17 street food tour.</span></a></li>
-        <li><a href="hanoi/#beer-street"><b>Drink</b><span>Fresh beer on Ta Hien, from $0.50 a glass, on a tiny plastic stool.</span></a></li>
-        <li><a href="hanoi/#tranquil"><b>Skip</b><span>The Turkish eggs at Tranquil Books &amp; Coffee. Order the egg coffee.</span></a></li>
-        <li><a href="hanoi/#day-trips"><b>Leave</b><span>For Ninh Binh. If you only have time for one day trip, it’s the one I’d pick.</span></a></li>
+      <!-- One <li> per guide, newest first. For a new guide, copy the whole <li>, paste it at the top and change the link, country, city, title, summary and date. -->
+      <ul class="posts" id="posts">
+        <li>
+          <a class="post" href="hanoi/">
+            <div class="post-art" aria-hidden="true">
+              <span class="post-country">Vietnam</span>
+              <span class="post-city" lang="vi">Hà Nội</span>
+            </div>
+            <div class="post-body">
+              <h2>Hanoi guide: exact places and prices</h2>
+              <p>14 things to do, what each one costs, what to skip, and three day trips. Everything paid on the list adds up to about $41.50.</p>
+              <p class="post-when">December 2026, 6 min read</p>
+              <span class="btn">Read the guide</span>
+            </div>
+          </a>
+        </li>
       </ul>
       <p class="next">More guides are on the way. Follow <a href="https://www.instagram.com/avo.explore/" target="_blank" rel="noopener">@avo.explore</a> to see where I’m headed next.</p>
     </div>
   </section>
 </main>
-<script src="blog.js"></script>
+<script src="blog.js?v=4"></script>
 </body>
 </html>

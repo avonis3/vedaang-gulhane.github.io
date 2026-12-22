@@ -3,30 +3,33 @@
   var small = matchMedia('(max-width: 900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (id) { return document.getElementById(id); }, all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
 
-  /* ---------- The giant word: every line fills the row ---------- */
-  var giant = document.querySelector('.giant'), lines = [].slice.call(giant.children), peek = document.querySelector('.top .peek');
+  /* ---------- A guide's giant city name: every line fills the row ---------- */
+  var giant = document.querySelector('.giant'), lines = giant ? [].slice.call(giant.children) : [];
   function width(l, wd) { l.style.fontStretch = wd + '%'; return l.getBoundingClientRect().width; }
-  function fit() {
-    var sec = giant.closest('.sec'), pad = parseFloat(getComputedStyle(sec).paddingLeft), room = sec.clientWidth - 2 * pad, phone = small.matches, H = innerHeight;
-    if (!phone && !peek) room *= .58; // the intro sits beside the city name
+  function fitGiant() {
+    var sec = giant.closest('.sec'), pad = parseFloat(getComputedStyle(sec).paddingLeft), room = sec.clientWidth - 2 * pad, phone = small.matches;
+    if (!phone) room *= .58; // the intro sits beside the city name
     giant.style.fontSize = '100px';
     var tight = Math.max.apply(0, lines.map(function (l) { return width(l, 54); })) / 100;
-    var fs = Math.min(room / tight, Math.max(560, H) * (peek ? (phone ? .165 : .255) : (phone ? .25 : .4)));
-    if (peek && !phone) fs = Math.min(fs, (document.querySelector('.top-say').offsetTop - giant.offsetTop - 14) / 1.66); // two lines must clear the intro below
-    giant.style.fontSize = fs + 'px';
-    lines.forEach(function (l) { var a = width(l, 75), b = width(l, 125); width(l, Math.max(51, Math.min(phone || !peek ? 150 : 144, 75 + (room - a) / (b - a) * 50))); });
-    if (peek) { // head and shoulders above the red card: hair starts 12.8% down the picture, the card cuts it at 68%
-      var low = giant.offsetTop + fs * (phone ? 1.25 : .5), card = document.querySelector('.wall-card').offsetTop;
-      sec.style.setProperty('--box', Math.round(Math.min((card - low) / .552, innerWidth * (phone ? 1.25 : .62))) + 'px');
-    }
+    giant.style.fontSize = Math.min(room / tight, Math.max(560, innerHeight) * (phone ? .25 : .4)) + 'px';
+    lines.forEach(function (l) { var a = width(l, 75), b = width(l, 125); width(l, Math.max(51, Math.min(150, 75 + (room - a) / (b - a) * 50))); });
   }
+
+  /* ---------- The list: a long city name shrinks until it fits its block ---------- */
+  var cities = all('.post-city');
+  function fitCity(c) {
+    c.style.setProperty('--fit', 1);
+    var tall = parseFloat(getComputedStyle(c).fontSize) * 1.4; // two smaller lines take about the room of one big one
+    for (var f = .96; f > .3 && (c.scrollWidth > c.clientWidth || c.offsetHeight > tall); f -= .04) c.style.setProperty('--fit', f.toFixed(2));
+  }
+  function fit() { if (giant) fitGiant(); cities.forEach(fitCity); }
   var was = 0; function refit() { if (small.matches && innerWidth === was) return; was = innerWidth; fit(); }
   refit(); addEventListener('resize', refit);
   if (document.fonts) document.fonts.load('900 100px Anybody', 'Hà Nội').then(fit);
 
   /* ---------- Nav: by the thumb on phones, out of the way while reading ---------- */
   var nav = $('nav'), last = scrollY;
-  function home() { nav.classList.toggle('home', small.matches && scrollY < innerHeight * .7); }
+  function home() { nav.classList.toggle('home', small.matches && scrollY < (giant ? innerHeight * .7 : 60)); }
   addEventListener('scroll', function () { var y = scrollY; if (Math.abs(y - last) < 6) return; nav.classList.toggle('away', small.matches && y > last); last = y; home(); }, { passive: true });
   small.addEventListener('change', home); home();
 

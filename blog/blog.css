@@ -17,9 +17,7 @@
 .deck li { flex: none; width: min(80vw, 420px); min-height: 330px; scroll-snap-align: start; border-radius: 26px; background: var(--red); color: var(--white); display: flex; }
 .deck li:nth-child(3n + 2) { background: var(--pink); color: var(--ink); }
 .deck li:nth-child(3n) { background: var(--ink); color: var(--pink); }
-.deck li > a { text-decoration: none; }
-.deck li > a, .trips .deck li { flex-direction: column; justify-content: space-between; gap: 34px; padding: 24px 20px 22px; }
-.deck li > a { display: flex; flex: 1; border-radius: inherit; }
+.trips .deck li { flex-direction: column; justify-content: space-between; gap: 34px; padding: 24px 20px 22px; }
 .deck b { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: min(25vw, 130px); line-height: .8; letter-spacing: -.02em; white-space: nowrap; }
 .deck span { font-size: 1.125rem; line-height: 1.42; }
 .deck li:nth-child(3n + 2) b { color: var(--red); }
@@ -28,19 +26,7 @@
 .deck .price { font: inherit; }
 
 /* ---------- Travel notes ---------- */
-.top { --ground: var(--pink); height: 100svh; min-height: 560px; overflow: clip; padding-top: max(6px, env(safe-area-inset-top)); }
-.top .giant { z-index: 0; }
-.top-say { display: none; }
-.top .peek { z-index: 1; bottom: calc(var(--panel) - var(--box) * .32); }
-.trip .top { --panel: max(284px, 40svh); }
-.wall-card { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: var(--panel); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 22px var(--gut) calc(var(--r) + 18px); background: var(--red); color: var(--white); text-decoration: none; }
-.wall-city { font-family: var(--display); font-weight: 900; font-stretch: 84%; font-size: min(23.5vw, 15svh); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-.wall-say { font-size: 1.0625rem; line-height: 1.4; max-width: 30em; }
-.wall-card .btn { background: var(--white); border-color: var(--white); color: var(--ink); }
-.taste { --ground: var(--paper); min-height: 0; padding: 46px var(--gut) 120px; }
-.taste h2, .list h2, .trips h2 { color: var(--red); }
-.taste-say { font-size: 1.1875rem; line-height: 1.45; margin-bottom: 40px; }
-.next { margin-top: 36px; max-width: 32em; }
+.list h2, .trips h2 { color: var(--red); }
 
 /* ---------- Hanoi ---------- */
 .city { --ground: var(--pink); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: max(6px, env(safe-area-inset-top)) var(--gut) calc(var(--r) + 28px); }
@@ -115,27 +101,18 @@
 .said.show { transform: translate(-50%, 0); visibility: visible; }
 
 @media (max-width: 900px) {
-  .top .giant, .top .crumb { text-align: center; }
-  .top .giant span { margin-inline: auto; }
-  .taste h2, .list h2, .trips h2, .bye h2 { font-size: clamp(2.3rem, 11.4vw, 5rem); }
-  .trip .taste { padding-bottom: 120px; }
+  .list h2, .trips h2, .bye h2 { font-size: clamp(2.3rem, 11.4vw, 5rem); }
 }
 
 @media (min-width: 901px) {
   .trip .nav { position: absolute; }
   .crumb { display: none; }
-  .top, .city { padding-top: calc(var(--nav-h) + 22px); }
-  .trip .top { --panel: max(230px, 31svh); }
-  .top .peek { left: auto; right: 1vw; transform: none; }
-  .top-say { display: block; position: absolute; left: var(--gut); bottom: calc(var(--panel) + 26px); width: 25rem; font-weight: 500; }
-  .wall-card { flex-direction: row; align-items: center; gap: 4vw; padding-block: 0 var(--r); }
-  .wall-city { font-size: min(13vw, 25svh); font-stretch: 100%; }
-  .wall-say { flex: 1; font-size: 1.25rem; }
-  .taste, .list, .trips { padding: 90px var(--gut) 120px; }
+  .city { padding-top: calc(var(--nav-h) + 22px); }
+  .list, .trips { padding: 90px var(--gut) 120px; }
   .deck { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-inline: 0; padding: 0; gap: 16px; overflow: visible; margin-top: 40px; }
   .deck li { width: auto; min-height: 400px; }
   .deck b, .trips .deck b { font-size: min(7.4vw, 124px); }
-  .deck li > a, .trips .deck li { padding: 28px 26px; }
+  .trips .deck li { padding: 28px 26px; }
   .city { height: 100svh; min-height: 640px; }
   .city .giant { line-height: 1; margin-top: -2vh; }
   .city-say { position: absolute; right: var(--gut); bottom: 90px; width: min(30rem, 36vw); }
@@ -154,7 +131,6 @@
   .bye-in { max-width: 44vw; } .bye .btn { flex: none; }
 }
 @media (hover: hover) {
-  .wall-card:hover .btn { background: var(--ink); border-color: var(--ink); color: var(--white); }
   .spot summary:hover h3, .bill-list a:hover { color: var(--red); }
   .bill-list a:hover { color: var(--pink); }
   .chips button:not([aria-pressed=true]):hover { background: var(--pink); }
@@ -163,3 +139,38 @@
   .js .bill { height: auto; } .js .bill-scene { position: relative; }
   .spot[open] .spot-in { animation: none; }
 }
+
+/* The list of guides: one block each, however many there are */
+.notes-top { --ground: var(--pink); min-height: 0; padding: max(6px, env(safe-area-inset-top)) var(--gut) calc(var(--r) + 28px); }
+.notes-head h1 { color: var(--red); font-family: var(--display); font-weight: 900; font-stretch: 104%; font-size: clamp(3.4rem, 21vw, 9.5rem); line-height: .86; letter-spacing: -.02em; }
+.notes-head { margin-top: 8px; }
+.notes-head p { margin-top: 18px; max-width: 32em; font-size: 1.125rem; line-height: 1.45; }
+.posts-sec { --ground: var(--paper); min-height: 0; padding: 18px var(--gut) 110px; }
+.posts { list-style: none; display: grid; gap: 14px; }
+.post { display: grid; border-radius: 26px; overflow: hidden; background: var(--white); color: var(--ink); text-decoration: none; }
+.post-art { --size: 30cqi; container-type: inline-size; min-height: 176px; padding: 18px 20px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--red); color: var(--white); }
+.posts li:nth-child(even) .post-art { background: var(--ink); color: var(--pink); }
+.post-country { font-weight: 600; font-size: 1.0625rem; }
+.post-city { font-family: var(--display); font-weight: 900; font-stretch: 78%; font-size: calc(var(--size) * var(--fit, 1)); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+.post-body { padding: 22px 20px 20px; display: flex; flex-direction: column; background: var(--pink); }
+.post-body h2 { font-size: clamp(1.5rem, 6.6vw, 2.1rem); line-height: 1.04; }
+.post-body p { margin-top: 10px; line-height: 1.45; max-width: 34em; }
+.post-body .post-when { font-weight: 600; }
+.post .btn { margin-top: 20px; }
+.next { margin-top: 30px; max-width: 32em; }
+@media (min-width: 901px) {
+  .notes-top { padding: calc(var(--nav-h) + 44px) var(--gut) calc(var(--r) + 46px); }
+  .notes-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: end; margin-top: 0; }
+  .notes-head h1 { font-size: 8.6vw; font-stretch: 84%; white-space: nowrap; }
+  .notes-head p { margin: 0 0 .5em; padding-left: 34px; font-size: 1.25rem; }
+  .posts-sec { padding: 40px var(--gut) 90px; min-height: 78svh; }
+  .posts { gap: 18px; }
+  .post { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-radius: 30px; }
+  .post-art { min-height: clamp(300px, 25vw, 400px); padding: 26px 32px 22px; --size: min(30cqi, 230px); }
+  .post-body { padding: 28px 34px 32px; }
+  .post-body h2 { font-size: clamp(1.7rem, 2.5vw, 2.6rem); }
+  .post-body p { font-size: 1.125rem; margin-top: 14px; }
+  .post .btn { margin-top: auto; align-self: flex-start; }
+  .post-body .post-when { margin-bottom: 22px; }
+}
+@media (hover: hover) { .post:hover .btn { background: var(--red); border-color: var(--red); } }
